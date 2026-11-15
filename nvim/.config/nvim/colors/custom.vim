@@ -1,3 +1,4 @@
+
 highlight clear
 
 if exists("syntax_on")
@@ -8,200 +9,367 @@ set background=dark
 let g:colors_name = "custom"
 
 " ======================
-" palette (muted)
+" Palette
 " ======================
-let s:black   = ["#1c1c1c", "234"]
-let s:white   = ["#d0d0d0", "252"]
 
+" Base
+let s:black = ["#1c1c1c", "234"]
+let s:white = ["#d0d0d0", "252"]
+let s:gray  = ["#7c7c7c", "243"]
+
+" UI
 let s:bg_alt  = ["#242424", "235"]
 let s:bg_ui   = ["#303030", "236"]
 let s:bg_diff = ["#383838", "237"]
-
-let s:blue    = ["#8eb1d4", "110"]
-let s:green   = ["#87d75f", "113"]
-let s:red     = ["#ff5f5f", "203"]
-let s:yellow  = ["#e4c27a", "180"]
-let s:cyan    = ["#8fbf9f", "108"]
-let s:brown   = ["#af875f", "137"]
-let s:gray    = ["#7c7c7c", "243"]
 let s:visual  = ["#505050", "240"]
 
+" Syntax
+let s:function = ["#8eb1d4", "110"]
+let s:keyword  = ["#91a9b5", "109"]
+let s:string   = ["#87d75f", "113"]
+let s:type     = ["#e4c27a", "180"]
+let s:constant = ["#8fbf9f", "108"]
+let s:number   = ["#b39a78", "137"]
+let s:comment  = ["#af875f", "137"]
+
+" Diagnostics
+let s:error   = ["#ff5f5f", "203"]
+let s:warning = s:type
+let s:info    = s:function
+let s:hint    = s:gray
+
+" Styles
 let s:bold      = "bold"
 let s:italic    = "italic"
 let s:underline = "underline"
 
 " ======================
-" highlight helper
+" Highlight helpers
 " ======================
 function! s:hl(group, attrs) abort
-  if has_key(a:attrs, "fg")
-    let a:attrs["guifg"] = a:attrs["fg"][0]
-    let a:attrs["ctermfg"] = a:attrs["fg"][1]
-    unlet a:attrs["fg"]
+  let l:attrs = copy(a:attrs)
+
+  if has_key(l:attrs, "fg")
+    let l:attrs["guifg"] = l:attrs["fg"][0]
+    let l:attrs["ctermfg"] = l:attrs["fg"][1]
+    unlet l:attrs["fg"]
   endif
 
-  if has_key(a:attrs, "bg")
-    let a:attrs["guibg"] = a:attrs["bg"][0]
-    let a:attrs["ctermbg"] = a:attrs["bg"][1]
-    unlet a:attrs["bg"]
+  if has_key(l:attrs, "bg")
+    let l:attrs["guibg"] = l:attrs["bg"][0]
+    let l:attrs["ctermbg"] = l:attrs["bg"][1]
+    unlet l:attrs["bg"]
   endif
 
-  if has_key(a:attrs, "style")
-    let a:attrs["gui"] = a:attrs["style"]
-    let a:attrs["cterm"] = a:attrs["style"]
-    unlet a:attrs["style"]
+  if has_key(l:attrs, "style")
+    let l:attrs["gui"] = l:attrs["style"]
+    let l:attrs["cterm"] = l:attrs["style"]
+    unlet l:attrs["style"]
   endif
 
   let l:defaults = {
-        \ "guifg": "NONE", "guibg": "NONE", "gui": "NONE", "guisp": "NONE",
-        \ "ctermfg": "NONE", "ctermbg": "NONE", "cterm": "NONE"
+        \ "guifg": "NONE",
+        \ "guibg": "NONE",
+        \ "gui": "NONE",
+        \ "guisp": "NONE",
+        \ "ctermfg": "NONE",
+        \ "ctermbg": "NONE",
+        \ "cterm": "NONE"
         \ }
 
-  call extend(l:defaults, a:attrs)
+  call extend(l:defaults, l:attrs, "force")
 
   let l:cmd = "highlight " . a:group
-  for k in keys(l:defaults)
-    let l:cmd .= " " . k . "=" . l:defaults[k]
+
+  for [l:key, l:value] in items(l:defaults)
+    let l:cmd .= " " . l:key . "=" . l:value
   endfor
 
   execute l:cmd
 endfunction
 
+function! s:hl_many(groups, attrs) abort
+  for l:group in a:groups
+    call s:hl(l:group, a:attrs)
+  endfor
+endfunction
+
 " ======================
 " UI
 " ======================
-call s:hl("Normal",        { "fg": s:white, "bg": s:black })
-call s:hl("CursorLine",    { "bg": s:bg_ui })
-call s:hl("ColorColumn",   { "bg": s:bg_ui })
-" float / hover popup
-call s:hl("NormalFloat", { "fg": s:white, "bg": s:bg_ui })
+call s:hl("Normal", {
+      \ "fg": s:white,
+      \ "bg": s:black
+      \ })
 
-call s:hl("LineNr",        { "fg": s:gray })
-call s:hl("CursorLineNr",  { "fg": s:yellow })
+call s:hl("NormalFloat", {
+      \ "fg": s:white,
+      \ "bg": s:bg_ui
+      \ })
+
+call s:hl_many([
+      \ "CursorLine",
+      \ "ColorColumn",
+      \ "MatchParen"
+      \ ], { "bg": s:bg_ui })
+
+call s:hl("LineNr",       { "fg": s:gray })
+call s:hl("CursorLineNr", { "fg": s:type })
 
 call s:hl("WinSeparator", { "fg": s:bg_ui })
-call s:hl("EndOfBuffer",   { "fg": s:black })
+call s:hl("EndOfBuffer",  { "fg": s:black })
 
-call s:hl("StatusLine",    { "fg": s:white, "bg": s:bg_ui, "style": s:bold })
-call s:hl("StatusLineNC",  { "fg": s:gray, "bg": s:bg_ui })
+call s:hl("StatusLine", {
+      \ "fg": s:white,
+      \ "bg": s:bg_ui,
+      \ "style": s:bold
+      \ })
 
-call s:hl("Pmenu",         { "fg": s:white, "bg": s:bg_ui })
-call s:hl("PmenuSel",      { "fg": s:black, "bg": s:yellow })
-call s:hl("PmenuSbar",     { "bg": s:bg_ui })
-call s:hl("PmenuThumb",    { "bg": s:bg_alt })
+call s:hl("StatusLineNC", {
+      \ "fg": s:gray,
+      \ "bg": s:bg_ui
+      \ })
 
-call s:hl("Visual",        { "bg": s:visual })
-call s:hl("MatchParen",    { "bg": s:bg_ui })
+call s:hl("Pmenu", {
+      \ "fg": s:white,
+      \ "bg": s:bg_ui
+      \ })
 
-call s:hl("FoldColumn",     { "fg": s:gray, "bg": s:black })
-call s:hl("Folded",         { "fg": s:gray, "bg": s:bg_alt })
+call s:hl("PmenuSel", {
+      \ "fg": s:black,
+      \ "bg": s:type
+      \ })
 
-call s:hl("Search",    { "fg": s:black, "bg": s:yellow })
-call s:hl("IncSearch", { "fg": s:black, "bg": s:brown })
-call s:hl("CurSearch", { "fg": s:black, "bg": s:yellow })
+call s:hl("PmenuSbar",  { "bg": s:bg_ui })
+call s:hl("PmenuThumb", { "bg": s:bg_alt })
 
-" ======================
-" syntax
-" ======================
-call s:hl("Comment",       { "fg": s:brown })
+call s:hl("Visual", { "bg": s:visual })
 
-call s:hl("Constant",      { "fg": s:cyan })
-call s:hl("String",        { "fg": s:green })
-call s:hl("Identifier",    { "fg": s:white })
-call s:hl("Function",      { "fg": s:blue })
+call s:hl("FoldColumn", {
+      \ "fg": s:gray,
+      \ "bg": s:black
+      \ })
 
-call s:hl("Statement",     { "fg": s:white })
-call s:hl("Type",          { "fg": s:yellow, "style": s:bold })
-call s:hl("PreProc",       { "fg": s:cyan })
+call s:hl("Folded", {
+      \ "fg": s:gray,
+      \ "bg": s:bg_alt
+      \ })
 
-" slightly tinted so it doesn't vanish into Identifier
-call s:hl("Special",       { "fg": s:cyan })
-call s:hl("Underlined",    { "style": s:underline })
+call s:hl_many(
+      \ ["Search", "CurSearch"],
+      \ { "fg": s:black, "bg": s:type })
 
-call s:hl("Todo",          { "fg": s:brown, "style": s:italic })
-
-" ======================
-" diff (background-based)
-" ======================
-call s:hl("DiffAdd",       { "bg": ["#203020", "22"] })
-call s:hl("DiffDelete",    { "bg": ["#302020", "52"] })
-call s:hl("DiffChange",    { "bg": ["#202830", "17"] })
-" slightly lighter than bg_ui so changed text stands out within a changed line
-call s:hl("DiffText",      { "bg": s:bg_diff })
-
-call s:hl("diffAdded",     { "fg": s:green })
-call s:hl("diffRemoved",   { "fg": s:red })
+call s:hl("IncSearch", {
+      \ "fg": s:black,
+      \ "bg": s:comment
+      \ })
 
 " ======================
-" spell
+" Syntax
 " ======================
-call s:hl("SpellBad",      { "style": s:underline })
-call s:hl("SpellCap",      { "style": s:underline })
-call s:hl("SpellLocal",    { "style": s:underline })
-call s:hl("SpellRare",     { "style": s:underline })
+call s:hl("Comment",    { "fg": s:comment })
+call s:hl("Constant",   { "fg": s:constant })
+call s:hl("String",     { "fg": s:string })
+call s:hl("Identifier", { "fg": s:white })
+call s:hl("Function",   { "fg": s:function })
 
-" ======================
-" treesitter
-" ======================
-call s:hl("@comment",      { "fg": s:brown })
+call s:hl("Statement",  { "fg": s:keyword })
 
-call s:hl("@string",       { "fg": s:green })
-call s:hl("@constant",     { "fg": s:cyan })
+call s:hl("Type", {
+      \ "fg": s:type,
+      \ "style": s:bold
+      \ })
 
-call s:hl("@function",     { "fg": s:blue })
-call s:hl("@function.method", { "fg": s:blue })
+call s:hl("PreProc",    { "fg": s:constant })
+call s:hl("Special",    { "fg": s:constant })
 
-call s:hl("@keyword",      { "fg": s:yellow })
-call s:hl("@conditional",  { "fg": s:white })
-call s:hl("@repeat",       { "fg": s:white })
+call s:hl("Underlined", { "style": s:underline })
 
-call s:hl("@type",         { "fg": s:yellow })
-call s:hl("@type.builtin", { "fg": s:yellow })
-call s:hl("@type.definition", { "fg": s:yellow })
+call s:hl("Todo", {
+      \ "fg": s:comment,
+      \ "style": s:italic
+      \ })
 
-call s:hl("@variable",     { "fg": s:white })
-
-call s:hl("TreesitterContext",           { "bg": s:bg_ui })
-call s:hl("TreesitterContextLineNumber", { "fg": s:brown, "bg": s:bg_ui })
-call s:hl("TreesitterContextSeparator",  { "fg": s:yellow })
-
-" neotree
-call s:hl("NeoTreeDirectoryIcon", { "fg": s:blue })
-call s:hl("NeoTreeDirectoryName", { "fg": s:blue })
-call s:hl("NeoTreeRootName",      { "fg": s:blue, "style": s:bold })
-
-" telescope
-call s:hl("TelescopeMatching", { "fg": s:brown, "style": s:bold })
-call s:hl("TelescopeSelection", { "fg": s:white, "bg": s:bg_ui })
-
-" messages, diagnostics & errors
-call s:hl("DiagnosticError", { "fg": s:red })
-call s:hl("DiagnosticWarn",  { "fg": s:yellow })
-call s:hl("DiagnosticInfo",  { "fg": s:blue })
-call s:hl("DiagnosticHint",  { "fg": s:gray })
-call s:hl("Error",         { "fg": s:red })
-call s:hl("ErrorMsg",      { "fg": s:red })
-call s:hl("WarningMsg",    { "fg": s:yellow })
-call s:hl("MoreMsg",       { "fg": s:green })
-call s:hl("Question",      { "fg": s:blue })
-
-" gitsigns
-call s:hl("GitSignsAdd",    { "fg": s:green })
-call s:hl("GitSignsChange", { "fg": s:yellow })
-call s:hl("GitSignsDelete", { "fg": s:red })
-
-" mini.statusline
-call s:hl("MiniStatuslineFilename", { "fg": s:white, "bg": s:bg_ui })
-call s:hl("MiniStatuslineModeNormal",  { "fg": s:black, "bg": s:yellow, "style": s:bold })
-call s:hl("MiniStatuslineModeInsert",  { "fg": s:black, "bg": s:green,  "style": s:bold })
-call s:hl("MiniStatuslineModeVisual",  { "fg": s:black, "bg": s:cyan,   "style": s:bold })
-call s:hl("MiniStatuslineModeReplace", { "fg": s:black, "bg": s:red,    "style": s:bold })
-call s:hl("MiniStatuslineModeCommand", { "fg": s:black, "bg": s:brown,  "style": s:bold })
-call s:hl("MiniStatuslineInactive",    { "fg": s:gray, "bg": s:bg_ui })
+" Numbers
+call s:hl_many([
+      \ "Number",
+      \ "Float",
+      \ "Boolean"
+      \ ], { "fg": s:number })
 
 " ======================
-" LSP reference highlights
+" Diff
 " ======================
-call s:hl("LspReferenceText",  { "bg": ["#4a4a4a", "239"] })
-call s:hl("LspReferenceRead",  { "bg": ["#4a4a4a", "239"] })
-call s:hl("LspReferenceWrite", { "bg": ["#4a4a4a", "239"] })
+call s:hl("DiffAdd", {
+      \ "bg": ["#203020", "22"]
+      \ })
+
+call s:hl("DiffDelete", {
+      \ "bg": ["#302020", "52"]
+      \ })
+
+call s:hl("DiffChange", {
+      \ "bg": ["#202830", "17"]
+      \ })
+
+call s:hl("DiffText", { "bg": s:bg_diff })
+
+call s:hl("diffAdded",   { "fg": s:string })
+call s:hl("diffRemoved", { "fg": s:error })
+
+" ======================
+" Spell
+" ======================
+call s:hl_many([
+      \ "SpellBad",
+      \ "SpellCap",
+      \ "SpellLocal",
+      \ "SpellRare"
+      \ ], { "style": s:underline })
+
+" ======================
+" Tree-sitter
+" ======================
+call s:hl("@comment",   { "fg": s:comment })
+call s:hl("@string",    { "fg": s:string })
+call s:hl("@constant",  { "fg": s:constant })
+
+call s:hl_many([
+      \ "@function",
+      \ "@function.method"
+      \ ], { "fg": s:function })
+
+call s:hl_many([
+      \ "@keyword",
+      \ "@conditional",
+      \ "@repeat"
+      \ ], { "fg": s:keyword })
+
+call s:hl_many([
+      \ "@type",
+      \ "@type.builtin",
+      \ "@type.definition"
+      \ ], { "fg": s:type })
+
+call s:hl("@variable", { "fg": s:white })
+
+call s:hl_many([
+      \ "@number",
+      \ "@float",
+      \ "@boolean"
+      \ ], { "fg": s:number })
+
+call s:hl("TreesitterContext", {
+      \ "bg": s:bg_ui
+      \ })
+
+call s:hl("TreesitterContextLineNumber", {
+      \ "fg": s:comment,
+      \ "bg": s:bg_ui
+      \ })
+
+call s:hl("TreesitterContextSeparator", {
+      \ "fg": s:type
+      \ })
+
+" ======================
+" Neo-tree
+" ======================
+call s:hl_many([
+      \ "NeoTreeDirectoryIcon",
+      \ "NeoTreeDirectoryName"
+      \ ], { "fg": s:function })
+
+call s:hl("NeoTreeRootName", {
+      \ "fg": s:function,
+      \ "style": s:bold
+      \ })
+
+" ======================
+" Telescope
+" ======================
+call s:hl("TelescopeMatching", {
+      \ "fg": s:comment,
+      \ "style": s:bold
+      \ })
+
+call s:hl("TelescopeSelection", {
+      \ "fg": s:white,
+      \ "bg": s:bg_ui
+      \ })
+
+" ======================
+" Diagnostics & messages
+" ======================
+call s:hl("DiagnosticError", { "fg": s:error })
+call s:hl("DiagnosticWarn",  { "fg": s:warning })
+call s:hl("DiagnosticInfo",  { "fg": s:info })
+call s:hl("DiagnosticHint",  { "fg": s:hint })
+
+call s:hl("Error",      { "fg": s:error })
+call s:hl("ErrorMsg",   { "fg": s:error })
+call s:hl("WarningMsg", { "fg": s:warning })
+call s:hl("MoreMsg",    { "fg": s:string })
+call s:hl("Question",   { "fg": s:info })
+
+" ======================
+" Git signs
+" ======================
+call s:hl("GitSignsAdd",    { "fg": s:string })
+call s:hl("GitSignsChange", { "fg": s:warning })
+call s:hl("GitSignsDelete", { "fg": s:error })
+
+" ======================
+" Mini.statusline
+" ======================
+call s:hl("MiniStatuslineFilename", {
+      \ "fg": s:white,
+      \ "bg": s:bg_ui
+      \ })
+
+call s:hl("MiniStatuslineInactive", {
+      \ "fg": s:gray,
+      \ "bg": s:bg_ui
+      \ })
+
+call s:hl("MiniStatuslineModeNormal", {
+      \ "fg": s:black,
+      \ "bg": s:type,
+      \ "style": s:bold
+      \ })
+
+call s:hl("MiniStatuslineModeInsert", {
+      \ "fg": s:black,
+      \ "bg": s:string,
+      \ "style": s:bold
+      \ })
+
+call s:hl("MiniStatuslineModeVisual", {
+      \ "fg": s:black,
+      \ "bg": s:constant,
+      \ "style": s:bold
+      \ })
+
+call s:hl("MiniStatuslineModeReplace", {
+      \ "fg": s:black,
+      \ "bg": s:error,
+      \ "style": s:bold
+      \ })
+
+call s:hl("MiniStatuslineModeCommand", {
+      \ "fg": s:black,
+      \ "bg": s:comment,
+      \ "style": s:bold
+      \ })
+
+" ======================
+" LSP references
+" ======================
+let s:reference_bg = ["#4a4a4a", "239"]
+
+call s:hl_many([
+      \ "LspReferenceText",
+      \ "LspReferenceRead",
+      \ "LspReferenceWrite"
+      \ ], { "bg": s:reference_bg })
+
