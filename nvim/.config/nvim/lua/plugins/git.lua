@@ -101,8 +101,16 @@ return {
 			{ "<leader>gH", "<cmd>DiffviewFileHistory<cr>", desc = "[G]it repo [H]istory" },
 			{ "<leader>gh", ":DiffviewFileHistory<cr>", mode = "v", desc = "[G]it [h]istory of selection" },
 		},
-		opts = {
-			enhanced_diff_hl = true,
-		},
+		opts = function()
+			local actions = require("diffview.actions")
+			return {
+				enhanced_diff_hl = true,
+				keymaps = {
+					view = {
+						{ "n", "-", actions.toggle_stage_entry, { desc = "Stage / unstage this file" } },
+					},
+				},
+			}
+		end,
 	},
 }
