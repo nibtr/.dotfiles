@@ -5,6 +5,9 @@ alias shutdown='sudo shutdown -h now'
 alias reboot='sudo reboot'
 alias suspend='sudo pm-suspend'
 
+# bash
+#alias bash='/opt/homebrew/bin/bash'
+
 # ls
 alias ls='ls --color=auto'
 alias l='ls -l'
@@ -19,7 +22,7 @@ alias mv='mv -iv'
 alias rm='rm -iv'
 
 # grep
-alias grep="grep -P -i --color=auto"
+alias grep="grep -i --color=auto"
 
 # configs
 alias envcfg='vim $DOTFILES/zsh/.zshenv'
@@ -67,7 +70,7 @@ alias gp='git pull'
 alias gpo='git pull origin'
 alias gP='git push'
 alias gPo='git push origin'
-alias gPuo'git push -u origin'
+alias gPuo='git push -u origin'
 alias gb='git branch'
 alias gco='git checkout'
 alias gl='git log --oneline'
@@ -106,5 +109,5 @@ alias fonts='fc-cache -f -v'
 alias printpath='echo $PATH | tr ":" "\\n"'
 alias history='history | fzf'
 alias fe='thunar'
-alias open='xdg-open'
+# alias open='xdg-open'
 alias bake='mbake'

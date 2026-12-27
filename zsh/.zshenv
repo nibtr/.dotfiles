@@ -7,11 +7,6 @@ export ZDOTDIR="$XDG_CONFIG_HOME/zsh"   # Zsh env
 # Zinit plugin manager
 export ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 
-# History
-export HISTFILE="$ZDOTDIR/.zhistory"    # History filepath
-export HISTSIZE=10000                   # Maximum events for internal history
-export SAVEHIST=10000                   # Maximum events in history file
-
 # Dotfiles
 export DOTFILES="$HOME/.dotfiles"
 
@@ -55,7 +50,7 @@ export TIMEFMT=$'\n----------------\ntotal %E\nusr   %U\nsys   %S'
 #     --color=spinner:#7fa563
 #     "
 
-export FZF_DEFAULT_COMMAND='fd --type f --hidden --strip-cwd-prefix --exclude .git .node_modules'
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --strip-cwd-prefix --exclude .git --exclude node_modules'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -n 10'"
 export FZF_COMPLETION_DIR_COMMANDS="cd pushd rmdir tree ls"
@@ -75,24 +70,26 @@ export GTK_IM_MODULE=fcitx
 export QT_IM_MODULE=fcitx
 
 # jdk-24
-export JAVA_HOME="$HOME/.local/share/java"
+[[ -d "$HOME/.local/share/java" ]] && export JAVA_HOME="$HOME/.local/share/java"
 
 # maven
-export MAVEN_HOME="$HOME/.local/share/maven"
+[[ -d "$HOME/.local/share/maven" ]] && export MAVEN_HOME="$HOME/.local/share/maven"
 
 # bake - Makefile formatter
-export BAKE_HOME="$HOME/bake"
+[[ -d "$HOME/bake" ]] && export BAKE_HOME="$HOME/bake"
 
 # PATH
+PATH="$HOME/.orbstack/bin:$PATH"
 PATH=$PATH:$HOME/.local/bin
 PATH=$PATH:/usr/local/go/bin
 PATH=$PATH:$HOME/go/bin
-# PATH=$PATH:/opt/homebrew/bin
 BUN_INSTALL="$HOME/.bun"
 PATH="$BUN_INSTALL/bin:$PATH"
-PATH=$JAVA_HOME/bin:$PATH
-PATH=$MAVEN_HOME/bin:$PATH
-PATH=$BAKE_HOME/bin:$PATH
+[[ -d "$JAVA_HOME" ]] && PATH=$JAVA_HOME/bin:$PATH
+[[ -d "$MAVEN_HOME" ]] && PATH=$MAVEN_HOME/bin:$PATH
+[[ -d "$BAKE_HOME" ]] && PATH=$BAKE_HOME/bin:$PATH
+PATH=/opt/homebrew/bin:$PATH
+PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
 # place this at bottom of PATH
 export PATH=$(echo $PATH | tr ':' '\n' | awk '!x[$0]++' | paste -sd':' -)

@@ -12,15 +12,51 @@ decorations_theme_variant = "Dark"
 [scrolling]
 multiplier = 5
 
+[colors]
+# Bold text stays the same color instead of jumping to harsh bright variants
+draw_bold_text_with_bright_colors = false
+
 [colors.primary]
 background = "#181818"
+foreground = "#c6c8cc"
+
+[colors.cursor]
+text = "#181818"
+cursor = "#c6c8cc"
+
+[colors.selection]
+text = "CellForeground"
+background = "#3b4556"
+
+[colors.normal]
+black   = "#2c3036"
+red     = "#d98383"
+green   = "#9dba8c"
+yellow  = "#d2bd8e"
+blue    = "#8fadcb"
+magenta = "#ada0c2"
+cyan    = "#88b8b2"
+white   = "#c6c8cc"
+
+[colors.bright]
+black   = "#737983"
+red     = "#e39a9a"
+green   = "#b0caa0"
+yellow  = "#dfcda3"
+blue    = "#a6c0da"
+magenta = "#c0b4d3"
+cyan    = "#9fcac5"
+white   = "#dfe1e4"
 
 [font]
-#normal = { family = "HackNerd Font", style = "Regular" }
-#normal = { family = "JetBrains Mono", style = "Regular" }
-normal = { family = "Iosevka Nerd Font", style = "Regular" }
-size = 12
-offset = { x = 0, y = 0}
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+#normal = { family = "Hack Nerd Font", style = "Regular" }
+#normal = { family = "IosevkaTerm Nerd Font", style = "Regular" }
+#normal = { family = "Iosevka Nerd Font", style = "Regular" }
+#normal = { family = "Ioskeley Mono", style = "Regular" }
+size = 13
+offset = { x = 0, y = 1 }          # extra line spacing
+glyph_offset = { x = 0, y = 1 }    # keeps glyphs centered in the taller line
 
 [env]
 TERM = "xterm-256color"
@@ -29,4 +65,9 @@ TERM = "xterm-256color"
 bindings = [
   {key = "PageUp", action = "ScrollLineUp"},
   {key = "PageDown", action = "ScrollLineDown"},
+  # Option+Arrow: jump by word
+  { key = "Left", mods = "Alt", chars = "\u001bb" },
+  { key = "Right", mods = "Alt", chars = "\u001bf" },
+    # Option+Backspace: delete previous word
+  { key = "Back", mods = "Alt", chars = "\u001b\u007f" },
 ]

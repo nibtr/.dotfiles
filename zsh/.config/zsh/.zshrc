@@ -25,8 +25,13 @@ zinit light zsh-users/zsh-autosuggestions
 # Snippets
 zinit snippet OMZP::git
 
+# History (set here, not in .zshenv)
+HISTFILE="$ZDOTDIR/.zsh_history"  # History filepath
+HISTSIZE=10000                    # Maximum events for internal history
+SAVEHIST=10000                    # Maximum events in history file
+
 # Zsh Options
-setopt HIST_IGNORE_ALL_DUPS      # Delete an old recorded event if a new event is a duplicate.
+setopt HIST_IGNORE_ALL_DUPS     # Delete an old recorded event if a new event is a duplicate.
 setopt HIST_FIND_NO_DUPS         # Do not display a previously found event.
 setopt HIST_IGNORE_SPACE         # Do not record an event starting with a space.
 setopt HIST_SAVE_NO_DUPS         # Do not write a duplicate event to the history file.
@@ -52,10 +57,10 @@ source $XDG_CONFIG_HOME/zsh/aliases
 source $XDG_CONFIG_HOME/zsh/ssh_agent.zsh
 
 # LS_COLORS
-eval "$(dircolors -b)"
+# eval "$(dircolors -b)"
 
 # fzf
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+(( $+commands[fzf] )) && source <(fzf --zsh)
 _fzf_compgen_path() {
     fd --hidden --exclude .git . "$1"
 }
@@ -65,16 +70,20 @@ _fzf_compgen_dir() {
 
 # nvm
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # opam (ocaml)
-[[ ! -r "$HOME/.opam/opam-init/init.zsh" ]] || source "$HOME/.opam/opam-init/init.zsh" > /dev/null 2> /dev/null
+#[[ ! -r "$HOME/.opam/opam-init/init.zsh" ]] || source "$HOME/.opam/opam-init/init.zsh" > /dev/null 2> /dev/null
 
 # To customize prompt, run `p10k configure` or edit ~/.config/zsh/.p10k.zsh.
 [[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
 (( ! ${+functions[p10k]} )) || p10k finalize
 
-# [ -s "/Users/hieu/.bun/_bun" ] && source "/Users/hieu/.bun/_bun"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
 # bun completions
-[ -s "/home/tokio/.bun/_bun" ] && source "/home/tokio/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+export PATH="$HOME/.orbstack/bin:$PATH"
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH" # fix nvm change path
+
+# opencode
+export PATH=/Users/hieu/.opencode/bin:$PATH

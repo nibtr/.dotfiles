@@ -2,17 +2,16 @@ return {
 	{
 		"neovim/nvim-lspconfig",
 		dependencies = {
-			-- Automatically install LSPs and related tools to stdpath for Neovim
-			-- Mason must be loaded before its dependents so we need to set it up here.
-			-- NOTE: `opts = {}` is the same as calling `require('mason').setup({})`
+			-- Mason must be set up before its dependents
 			{
 				"mason-org/mason.nvim",
 				---@module 'mason.settings'
+				---@diagnostic disable-next-line: undefined-doc-name
 				---@type MasonSettings
 				---@diagnostic disable-next-line: missing-fields
 				opts = {},
 			},
-			-- Maps LSP server names between nvim-lspconfig and Mason package names.
+			-- Maps LSP server names to Mason package names
 			"mason-org/mason-lspconfig.nvim",
 			"WhoIsSethDaniel/mason-tool-installer.nvim",
 			-- Useful status updates for LSP.
@@ -21,69 +20,90 @@ return {
 			"hrsh7th/cmp-nvim-lsp",
 		},
 		config = function()
+			local highlight_group = vim.api.nvim_create_augroup("lsp-highlight", { clear = true })
+
 			vim.api.nvim_create_autocmd("LspAttach", {
 				group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
 				callback = function(event)
 					local builtin = require("telescope.builtin")
-					local map = function(keys, func, desc)
-						vim.keymap.set("n", keys, func, { buffer = event.buf, desc = "LSP: " .. desc })
+					local map = function(keys, func, desc, mode, opts)
+						opts = vim.tbl_extend("force", { buffer = event.buf, desc = "LSP: " .. desc }, opts or {})
+						vim.keymap.set(mode or "n", keys, func, opts)
 					end
 
-					-- Keymaps
 					map("gd", builtin.lsp_definitions, "[G]oto [D]efinition")
 					map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
-					map("gr", builtin.lsp_references, "[G]oto [R]eferences")
+					-- nowait: don't pause for the built-in grn/gra/grr/gri mappings
+					map("gr", builtin.lsp_references, "[G]oto [R]eferences", "n", { nowait = true })
 					map("gI", builtin.lsp_implementations, "[G]oto [I]mplementation")
-
 					map("<leader>D", builtin.lsp_type_definitions, "Type [D]efinition")
 					map("<leader>s", builtin.lsp_document_symbols, "Document [S]ymbols")
 					map("<leader>ws", builtin.lsp_dynamic_workspace_symbols, "[W]orkspace [S]ymbols")
-
 					map("<leader>rn", vim.lsp.buf.rename, "[R]e[n]ame")
-					map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction")
+					map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction", { "n", "x" })
 					map("K", function()
 						vim.lsp.buf.hover({ border = "single", max_width = 120 })
 					end, "Hover Documentation")
 
 					local client = vim.lsp.get_client_by_id(event.data.client_id)
-					if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
-						local highlight_augroup = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
+					if not client then
+						return
+					end
+
+					if client:supports_method("textDocument/documentHighlight", event.buf) then
+						-- Avoid duplicates when several clients attach to one buffer
+						vim.api.nvim_clear_autocmds({ group = highlight_group, buffer = event.buf })
 						vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
 							buffer = event.buf,
-							group = highlight_augroup,
+							group = highlight_group,
 							callback = vim.lsp.buf.document_highlight,
 						})
-
 						vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
 							buffer = event.buf,
-							group = highlight_augroup,
+							group = highlight_group,
 							callback = vim.lsp.buf.clear_references,
-						})
-
-						vim.api.nvim_create_autocmd("LspDetach", {
-							group = vim.api.nvim_create_augroup("lsp-detach", { clear = true }),
-							callback = function(event2)
-								vim.lsp.buf.clear_references()
-								vim.api.nvim_clear_autocmds({ group = "lsp-highlight", buffer = event2.buf })
-							end,
 						})
 					end
 
-					-- toggle inlay hints in code
-					-- if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
-					--   map('<leader>.', function()
-					--     vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
-					--   end, '[T]oggle Inlay [H]ints')
-					-- end
+					if client:supports_method("textDocument/inlayHint", event.buf) then
+						map("<leader>.", function()
+							local filter = { bufnr = event.buf }
+							vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
+						end, "Toggle Inlay Hints")
+					end
 				end,
 			})
 
-			local capabilities = vim.lsp.protocol.make_client_capabilities()
-			capabilities = vim.tbl_deep_extend("force", capabilities, require("cmp_nvim_lsp").default_capabilities())
+			vim.api.nvim_create_autocmd("LspDetach", {
+				group = vim.api.nvim_create_augroup("lsp-detach", { clear = true }),
+				callback = function(event)
+					-- Keep highlighting if another attached client still supports it
+					for _, c in ipairs(vim.lsp.get_clients({ bufnr = event.buf })) do
+						if
+							c.id ~= event.data.client_id
+							and c:supports_method("textDocument/documentHighlight", event.buf)
+						then
+							return
+						end
+					end
+					vim.api.nvim_buf_call(event.buf, vim.lsp.buf.clear_references)
+					vim.api.nvim_clear_autocmds({ group = highlight_group, buffer = event.buf })
+				end,
+			})
 
-			-- local util = require('lspconfig.util')
-			-- setup lsp servers here
-			-- ref: https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md
+			-- The Compose language server only attaches to this filetype
+			vim.filetype.add({
+				pattern = {
+					[".*/docker%-compose[^/]*%.ya?ml"] = "yaml.docker-compose",
+					[".*/compose[^/]*%.ya?ml"] = "yaml.docker-compose",
+				},
+			})
+
+			-- Applies to every server
+			vim.lsp.config("*", {
+				capabilities = require("cmp_nvim_lsp").default_capabilities(),
+			})
+
 			---@type table<string, vim.lsp.Config>
 			local servers = {
 				docker_compose_language_service = {},
@@ -93,9 +113,7 @@ return {
 				rust_analyzer = {
 					settings = {
 						["rust-analyzer"] = {
-							cargo = {
-								allFeatures = true,
-							},
+							cargo = { allFeatures = true },
 						},
 					},
 				},
@@ -103,7 +121,7 @@ return {
 				ts_ls = {},
 				bashls = {},
 				zls = {},
-				stylua = {}, -- Used to format Lua code
+				stylua = {}, -- Lua formatting
 				lua_ls = {
 					on_init = function(client)
 						if client.workspace_folders then
@@ -124,26 +142,21 @@ return {
 							},
 							workspace = {
 								checkThirdParty = false,
-								-- NOTE: this is a lot slower and will cause issues when working on your own configuration.
-								--  See https://github.com/neovim/nvim-lspconfig/issues/3189
-								library = vim.tbl_extend("force", vim.api.nvim_get_runtime_file("", true), {
+								-- Neovim runtime only; much faster than every runtime path
+								library = {
+									vim.env.VIMRUNTIME,
 									"${3rd}/luv/library",
 									"${3rd}/busted/library",
-								}),
+								},
 							},
 						})
 					end,
-					settings = {
-						Lua = {},
-					},
+					settings = { Lua = {} },
 				},
 			}
 
-			local ensure_installed = vim.tbl_keys(servers or {})
-			vim.list_extend(ensure_installed, {
-				-- You can add other tools here that you want Mason to install
-			})
-			require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
+			require("mason-tool-installer").setup({ ensure_installed = vim.tbl_keys(servers) })
+
 			for name, server in pairs(servers) do
 				vim.lsp.config(name, server)
 				vim.lsp.enable(name)

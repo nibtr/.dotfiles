@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Pick (or type) a base directory with fzf, then enter a name or sub-path.
+
+# Folders whose immediate children you want listed (edit these)
+ROOTS=("$HOME/personal" "$HOME/work")
+
+HIST="${XDG_DATA_HOME:-$HOME/.local/share}/tmn/history"
+mkdir -p "$(dirname "$HOME/.local/share/tmn/history")"
+mkdir -p "$(dirname "$HIST")"
+touch "$HIST"
+
+list_dirs() {
+  echo "$PWD"                                          # current dir
+  tmux list-sessions -F '#{session_path}' 2>/dev/null  # dirs of open sessions
+  # most-used first, only dirs that still exist
+  sort "$HIST" | uniq -c | sort -rn | sed 's/^ *[0-9]* //' |
+    while IFS= read -r d; do [ -d "$d" ] && echo "$d"; done | head -30
+  for r in "${ROOTS[@]}"; do
+    [ -d "$r" ] && find "$r" -mindepth 1 -maxdepth 1 -type d -not -name '.*'
+  done
+}
+
+mapfile -t out < <(
+  list_dirs | awk '!seen[$0]++' |
+    fzf --reverse --prompt='dir> ' --tiebreak=index \
+        --header='Enter: pick | Alt-Enter: use typed path | Ctrl-a: search all of ~' \
+        --bind "ctrl-a:reload(find $HOME -maxdepth 3 -type d -not -path '*/.*' 2>/dev/null)" \
+        --print-query --expect=alt-enter
+)
+
+query="${out[0]}"
+key="${out[1]}"
+sel="${out[2]}"
+
+if [[ "$key" == "alt-enter" || -z "$sel" ]]; then
+  base="$query"
+else
+  base="$sel"
+fi
+
+[[ -z "$base" ]] && exit 0
+base="${base/#\~/$HOME}"
+[[ "$base" != /* ]] && base="$PWD/$base"
+base="${base%/}"
+
+read -e -r -p "Session (name or sub/path, empty = $(basename "$base")): " name
+name="${name/#\~/$HOME}"
+name="${name%/}"
+
+if [[ -z "$name" ]]; then
+  dir="$base"
+elif [[ "$name" == /* ]]; then
+  dir="$name"
+else
+  dir="$base/$name"
+fi
+
+mkdir -p "$dir" || exit 1
+
+# Log the picked base and the final dir, keep the file from growing forever
+printf '%s\n%s\n' "$base" "$dir" >> "$HIST"
+tail -n 1000 "$HIST" > "$HIST.tmp" && mv "$HIST.tmp" "$HIST"
+
+sname=$(basename "$dir" | tr '.:' '__')
+
+tmux has-session -t "=$sname" 2>/dev/null ||
+  tmux new-session -ds "$sname" -c "$dir"
+
+tmux switch-client -t "=$sname"
