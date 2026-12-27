@@ -15,22 +15,23 @@ if [[ -z $selected ]]; then
     exit 0
 fi
 
-selected_name=$(basename "$selected" | tr . _)
+# tmux does not allow . and : in session names
+selected_name=$(basename "$selected" | tr '.:' '__')
 
 # if tmux server isn't running, just create and attach a new session
 if [[ -z $TMUX ]] && ! pgrep -x tmux > /dev/null; then
-    tmux new-session -s $selected_name -c $selected
+    tmux new-session -s "$selected_name" -c "$selected"
     exit 0
 fi
 
 # create session if it doesn't exist
-if ! tmux has-session -t=$selected_name 2> /dev/null; then
-    tmux new-session -ds $selected_name -c $selected
+if ! tmux has-session -t "=$selected_name" 2> /dev/null; then
+    tmux new-session -ds "$selected_name" -c "$selected"
 fi
 
 # attach or switch to session
 if [[ -z $TMUX ]]; then
-    tmux attach-session -t $selected_name
+    tmux attach-session -t "=$selected_name"
 else
-    tmux switch-client -t $selected_name
+    tmux switch-client -t "=$selected_name"
 fi

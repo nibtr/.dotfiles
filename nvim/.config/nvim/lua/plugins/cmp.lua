@@ -62,8 +62,8 @@ return {
         mapping = cmp.mapping.preset.insert({
           ['<C-n>'] = cmp.mapping.select_next_item(),
           ['<C-p>'] = cmp.mapping.select_prev_item(),
-          ['<C-u>'] = cmp.mapping.scroll_docs(4),  -- scroll up preview
-          ['<C-d>'] = cmp.mapping.scroll_docs(-4), -- scroll down preview
+          ['<C-u>'] = cmp.mapping.scroll_docs(-4), -- scroll up preview
+          ['<C-d>'] = cmp.mapping.scroll_docs(4),  -- scroll down preview
           -- ['<C-e>'] = cmp.mapping.close(),
           ['<CR>'] = cmp.mapping.confirm { select = true },
           ['<C-y>'] = cmp.mapping.complete {},
@@ -80,15 +80,9 @@ return {
           ['<C-e>'] = cmp.mapping.abort(),
         }),
         sources = {
-          {
-            name = 'lazydev',
-            -- set group index to 0 to skip loading LuaLS completions as lazydev recommends it
-            group_index = 0,
-          },
           { name = 'nvim_lsp' },
           { name = 'path' },
           { name = 'luasnip' },
-          { name = "supermaven" }
         },
       })
     end,

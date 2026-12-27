@@ -1,9 +1,10 @@
+-- The active theme is colors/yourmom.vim. These only load when picked
+-- (:colorscheme or <leader>th).
 return {
 	{
 		"ellisonleao/gruvbox.nvim",
-		lazy = false,
+		lazy = true,
 		name = "gruvbox",
-		priority = 1000,
 		opts = {
 			terminal_color = true,
 			-- transparent_mode = true,
@@ -26,8 +27,7 @@ return {
 	},
 	{
 		"rebelot/kanagawa.nvim",
-		lazy = false,
-		priority = 1000,
+		lazy = true,
 		opts = {
 			compile = true,
 			commentStyle = { italic = false },
@@ -69,12 +69,10 @@ return {
 			end,
 		},
 	},
-	{ "EdenEast/nightfox.nvim" }, -- lazy
-	-- example lazy.nvim install setup
+	{ "EdenEast/nightfox.nvim", lazy = true },
 	{
 		"slugbyte/lackluster.nvim",
-		lazy = false,
-		priority = 1000,
+		lazy = true,
 		init = function()
 			-- vim.cmd.colorscheme("lackluster")
 			-- vim.cmd.colorscheme("lackluster-hack") -- my favorite
