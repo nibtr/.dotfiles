@@ -1,52 +1,85 @@
 # .dotfiles
 
-The repo contains all of my dotfile configurations, allowing for backup and a consistent experience accross multiple machines. The dotfiles are managed with [GNU stow](https://www.gnu.org/software/stow/).
+My Linux dotfiles, for backup and a consistent setup across machines. They are managed with [GNU stow](https://www.gnu.org/software/stow/).
 
 >[!NOTE]
 > The configurations are curated to fit my workflow and may not fit everyone else's.
 
-## Prerequisites
-
-- Git
-- GNU stow
+>[!NOTE]
+> This is the `main` branch, for Linux. The macOS setup is on the `macos` branch.
 
 ## Content
 
-These are my main configs:
+| Folder       | What it is                                                    |
+| ------------ | ------------------------------------------------------------- |
+| `alacritty`  | Terminal config                                               |
+| `fonts`      | Nerd fonts, linked to `~/.local/share/fonts`                  |
+| `git`        | Global git config                                             |
+| `nvim`       | [Neovim config](nvim/.config/nvim)                            |
+| `scripts`    | Custom tmux and cheat sheet scripts, linked to `~/.local/bin` |
+| `tmux`       | tmux config                                                   |
+| `wallpapers` | Wallpapers, linked to `~/.config/wallpapers`                  |
+| `zsh`        | zsh config, aliases, functions and completion                 |
 
-- [neovim config](https://github.com/jarng/.dotfiles/tree/main/nvim/.config/nvim)
-- zsh config
-- alacritty config
-- custom scripts
+## Prerequisites
 
-There are also other configs (that I don't use often).
+Install these with your package manager:
+
+- git, stow, neovim, tmux, zsh
+- fzf, fd, ripgrep, tree, lazygit
+- xclip (tmux copies to the system clipboard with it)
+- bash 4 or newer (the `tmn` script needs it)
 
 ## Install
 
-Run the following to stow every dir:
+Clone the repo to `~/.dotfiles`, since the zsh config expects it there.
+
+See what stow would do, without changing anything:
+
+```bash
+cd ~/.dotfiles
+stow -nv -t ~ */
+```
+
+Then link everything:
 
 ```bash
 stow -t ~ */
 ```
 
-- `-t ~` is to target the parent dir is the $HOME.
-- `*/` means to stow every dir in this repo.
+- `-t ~` links into `$HOME`.
+- `*/` means every folder in this repo.
+- `-nv` simulates and prints what would happen.
 
-You can run the following to see what's going on without modify your filesystem:
-
-```bash
-stow -nv -t ~ */
-```
-
-- `-nv` is to simulate and verbose.
-
-To stow a specific folder, run:
+To link a single folder:
 
 ```bash
 stow -t ~ <folder_name>
-# or
-stow -nv -t ~ <folder_name>
-# to see what's going on
 ```
 
-This will create a symlink from the dir in the repo to the specific location in $HOME.
+### git identities
+
+The git config reads the name and email from two files that are not tracked, one for `~/work` and one for `~/personal`:
+
+```bash
+git config -f ~/.config/git/identity-work user.name "..."
+git config -f ~/.config/git/identity-work user.email "..."
+git config -f ~/.config/git/identity-personal user.name "..."
+git config -f ~/.config/git/identity-personal user.email "..."
+```
+
+### tmux plugins
+
+Install [tpm](https://github.com/tmux-plugins/tpm), then press `Ctrl-Space` followed by `I` inside tmux:
+
+```bash
+git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
+```
+
+### nvim plugins
+
+Open `nvim`. lazy.nvim installs the plugins at the pinned versions on first start. Use `:Lazy restore` to re-sync to `lazy-lock.json`.
+
+### zsh
+
+[zinit](https://github.com/zdharma-continuum/zinit) and the zsh plugins install themselves the first time a shell starts. The prompt config (`.p10k.zsh`) is not tracked, so run `p10k configure` on a new machine.
