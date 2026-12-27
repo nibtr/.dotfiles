@@ -56,9 +56,6 @@ source $XDG_CONFIG_HOME/zsh/aliases
 # Start ssh-agent
 source $XDG_CONFIG_HOME/zsh/ssh_agent.zsh
 
-# LS_COLORS
-# eval "$(dircolors -b)"
-
 # fzf
 (( $+commands[fzf] )) && source <(fzf --zsh)
 _fzf_compgen_path() {

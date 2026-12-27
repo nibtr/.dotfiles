@@ -1,54 +1,71 @@
 # .dotfiles
 
-The repo contains all of my dotfile configurations, allowing for backup and a consistent experience accross multiple machines. The dotfiles are managed with [GNU stow](https://www.gnu.org/software/stow/).
+My macOS dotfiles, for backup and a consistent setup across machines. They are managed with [GNU stow](https://www.gnu.org/software/stow/).
 
 >[!NOTE]
 > The configurations are curated to fit my workflow and may not fit everyone else's.
 
-## Prerequisites
-
-- Git
-- GNU stow
+>[!NOTE]
+> This is the `macos` branch. Linux configs (i3, awesome, rofi, picom, ...) are on `main`.
 
 ## Content
 
-These are my main configs:
+| Folder       | What it is                                                   |
+| ------------ | ------------------------------------------------------------ |
+| `alacritty`  | Terminal config                                              |
+| `nvim`       | [Neovim config](nvim/.config/nvim)                           |
+| `scripts`    | Custom tmux and cheat sheet scripts, linked to `~/.local/bin` |
+| `tmux`       | tmux config                                                  |
+| `wallpapers` | Wallpapers, linked to `~/.config/wallpapers`                 |
+| `zsh`        | zsh config, aliases and completion                           |
 
-- [neovim config](https://github.com/jarng/.dotfiles/tree/main/nvim/.config/nvim)
-- zsh config
-- i3 config
-- alacritty config
-- rofi config
-- custom scripts
+## Prerequisites
 
-There are also other configs (that I don't use often).
+Install the tools with [Homebrew](https://brew.sh):
+
+```bash
+brew install stow neovim tmux bash fzf fd ripgrep tree lazygit
+brew install --cask font-jetbrains-mono-nerd-font
+```
+
+- `bash` is needed because the `tmn` script does not run on the older version that ships with macOS.
+- Alacritty is not installable from Homebrew anymore. Get it from the [releases page](https://github.com/alacritty/alacritty/releases).
 
 ## Install
 
-Run the following to stow every dir:
+Clone the repo to `~/.dotfiles`, since the zsh config expects it there, and switch to the `macos` branch.
+
+See what stow would do, without changing anything:
+
+```bash
+cd ~/.dotfiles
+stow -nv -t ~ */
+```
+
+Then link everything:
 
 ```bash
 stow -t ~ */
 ```
 
-- `-t ~` is to target the parent dir is the $HOME.
-- `*/` means to stow every dir in this repo.
+- `-t ~` links into `$HOME`.
+- `*/` means every folder in this repo.
+- `-nv` simulates and prints what would happen.
 
-You can run the following to see what's going on without modify your filesystem:
-
-```bash
-stow -nv -t ~ */
-```
-
-- `-nv` is to simulate and verbose.
-
-To stow a specific folder, run:
+To link a single folder:
 
 ```bash
 stow -t ~ <folder_name>
-# or
-stow -nv -t ~ <folder_name>
-# to see what's going on
 ```
 
-This will create a symlink from the dir in the repo to the specific location in $HOME.
+### tmux plugins
+
+Install [tpm](https://github.com/tmux-plugins/tpm), then press `Ctrl-Space` followed by `I` inside tmux:
+
+```bash
+git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
+```
+
+### zsh
+
+[zinit](https://github.com/zdharma-continuum/zinit) and the zsh plugins install themselves the first time a shell starts. The prompt config (`.p10k.zsh`) is not tracked, so run `p10k configure` on a new machine.

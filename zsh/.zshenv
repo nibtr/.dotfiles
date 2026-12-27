@@ -64,11 +64,6 @@ export NVM_DIR="$XDG_DATA_HOME/nvm"
 # Man pages
 export MANPAGER='nvim +Man!'
 
-# fcitx5
-export XMODIFIERS=@im=fcitx
-export GTK_IM_MODULE=fcitx
-export QT_IM_MODULE=fcitx
-
 # jdk-24
 [[ -d "$HOME/.local/share/java" ]] && export JAVA_HOME="$HOME/.local/share/java"
 
