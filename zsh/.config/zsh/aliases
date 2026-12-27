@@ -21,7 +21,7 @@ alias mv='mv -iv'
 alias rm='rm -iv'
 
 # grep
-alias grep="grep -i --color=auto"
+alias grep='grep --color=auto'
 
 # configs
 alias envcfg='vim $DOTFILES/zsh/.zshenv'
@@ -30,8 +30,8 @@ alias aliascfg='vim $DOTFILES/zsh/.config/zsh/aliases'
 alias alaccfg='vim $DOTFILES/alacritty/.config/alacritty/alacritty.toml'
 alias tmuxcfg='vim $DOTFILES/tmux/.config/tmux/tmux.conf'
 alias nvimcfg='vim $DOTFILES/nvim/.config/nvim'
-alias sshcfg='vim $DOTFILES/ssh/.ssh/config'
-alias zshsrc='source $DOTFILES/zsh/.config/zsh/.zshrc'
+alias sshcfg='vim ~/.ssh/config'
+alias zshsrc='exec zsh'
 
 # cd
 alias ..='cd ..'
@@ -86,5 +86,4 @@ alias vim='nvim'
 
 # others
 alias printpath='echo $PATH | tr ":" "\\n"'
-alias history='history | fzf'
 alias bake='mbake'

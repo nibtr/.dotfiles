@@ -16,7 +16,7 @@ LS_COLORS=$LS_COLORS:'ln=0;33:'
 export LS_COLORS
 
 # Cargo
-. "$HOME/.cargo/env"
+[[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
 # time
 export TIMEFMT=$'\n----------------\ntotal %E\nusr   %U\nsys   %S'
@@ -55,11 +55,11 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -n 10'"
 export FZF_COMPLETION_DIR_COMMANDS="cd pushd rmdir tree ls"
 
-# ssh agent
-export SSH_ENV="$HOME/.ssh/agent-environment"
-
 # nvm
 export NVM_DIR="$XDG_DATA_HOME/nvm"
+
+# Editor
+export EDITOR='nvim'
 
 # Man pages
 export MANPAGER='nvim +Man!'
@@ -87,4 +87,5 @@ PATH=/opt/homebrew/bin:$PATH
 PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
 # place this at bottom of PATH
-export PATH=$(echo $PATH | tr ':' '\n' | awk '!x[$0]++' | paste -sd':' -)
+typeset -U path PATH  # no duplicates
+export PATH
