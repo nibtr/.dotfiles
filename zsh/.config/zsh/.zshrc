@@ -26,6 +26,11 @@ zinit light zsh-users/zsh-autosuggestions
 zinit snippet OMZL::git.zsh  # git_current_branch, used by the git plugin's aliases
 zinit snippet OMZP::git
 
+# History (set here, not in .zshenv)
+HISTFILE="$ZDOTDIR/.zsh_history"  # History filepath
+HISTSIZE=10000                    # Maximum events for internal history
+SAVEHIST=10000                    # Maximum events in history file
+
 # Zsh Options
 setopt HIST_IGNORE_ALL_DUPS      # Delete an old recorded event if a new event is a duplicate.
 setopt HIST_FIND_NO_DUPS         # Do not display a previously found event.
@@ -52,14 +57,12 @@ source $XDG_CONFIG_HOME/zsh/aliases
 # Functions
 source $XDG_CONFIG_HOME/zsh/functions.zsh
 
-# Start ssh-agent
-source $XDG_CONFIG_HOME/zsh/ssh_agent.zsh
-
-# LS_COLORS
-eval "$(dircolors -b)"
-
-# fzf
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+# fzf: `fzf --zsh` needs fzf 0.48+, older installs fall back to ~/.fzf.zsh
+if (( $+commands[fzf] )) && fzf --zsh >/dev/null 2>&1; then
+  source <(fzf --zsh)
+elif [[ -f ~/.fzf.zsh ]]; then
+  source ~/.fzf.zsh
+fi
 _fzf_compgen_path() {
     fd --hidden --exclude .git . "$1"
 }
@@ -86,6 +89,13 @@ fi
 [[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
 (( ! ${+functions[p10k]} )) || p10k finalize
 
-# [ -s "/Users/hieu/.bun/_bun" ] && source "/Users/hieu/.bun/_bun"
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+# OS-specific interactive config, from the os-<name> package (optional)
+[[ -r "$ZDOTDIR/os.zsh" ]] && source "$ZDOTDIR/os.zsh"
+
+# PATH, set again here because /etc/zprofile (macOS) reorders what .zshenv set
+typeset -U path PATH  # no duplicates
+path=($HOME/.opencode/bin $path)
+export PATH

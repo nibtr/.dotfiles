@@ -1,61 +1,80 @@
 # .dotfiles
 
-My Linux dotfiles, for backup and a consistent setup across machines. They are managed with [GNU stow](https://www.gnu.org/software/stow/).
+My dotfiles for Linux and macOS, for backup and a consistent setup across machines. They are managed with [GNU stow](https://www.gnu.org/software/stow/).
 
 >[!NOTE]
 > The configurations are curated to fit my workflow and may not fit everyone else's.
 
->[!NOTE]
-> This is the `main` branch, for Linux. The macOS setup is on the `macos` branch.
+## Layout
 
-## Content
+Every top-level folder is a stow package that mirrors `$HOME`.
 
-| Folder       | What it is                                                    |
+| Package      | What it is                                                    |
 | ------------ | ------------------------------------------------------------- |
 | `alacritty`  | Terminal config                                               |
-| `fonts`      | Nerd fonts, linked to `~/.local/share/fonts`                  |
 | `git`        | Global git config                                             |
 | `nvim`       | [Neovim config](nvim/.config/nvim)                            |
 | `scripts`    | Custom tmux and cheat sheet scripts, linked to `~/.local/bin` |
 | `tmux`       | tmux config                                                   |
 | `wallpapers` | Wallpapers, linked to `~/.config/wallpapers`                  |
 | `zsh`        | zsh config, aliases, functions and completion                 |
+| `os-linux`   | Linux only: fonts, ssh-agent, xbps aliases, xclip, fcitx      |
+| `os-darwin`  | macOS only: Homebrew PATH, pbcopy, Option keys, OrbStack      |
+
+### OS-specific config
+
+The shared files load an optional OS file when it exists, so each OS adds to them without editing them:
+
+| Tool        | Shared file                | Loads                                   |
+| ----------- | -------------------------- | --------------------------------------- |
+| `zsh`       | `.zshenv`                  | `~/.config/zsh/os-env.zsh`              |
+| `zsh`       | `.zshrc`                   | `~/.config/zsh/os.zsh`                  |
+| `tmux`      | `tmux.conf`                | `~/.config/tmux/os.conf`                |
+| `alacritty` | `alacritty.toml`           | `~/.config/alacritty/os.toml` (import)  |
+
+A missing file is skipped, so a machine without an `os-*` package still works.
+
+To add OS-specific config:
+
+- **A setting in a shared tool:** put it in that OS's file, for example `os-linux/.config/tmux/os.conf`. Keep it out of the shared file.
+- **A whole tool for one OS:** add it under `os-linux/` or `os-darwin/`, mirroring `$HOME`, for example `os-linux/.config/picom/picom.conf`.
+- **A new OS:** create `os-<name>/` and add the name to the `case` in `install.sh`.
+- **Alacritty:** values in `alacritty.toml` win over the import, so keep font and OS keybindings in `os.toml`, not in the shared file.
 
 ## Prerequisites
 
-Install these with your package manager:
+- `git`, `stow`, `zsh`, `neovim`, `tmux`, `fzf`, `fd`, `ripgrep`, `tree`, `lazygit`
+- bash 4 or newer, for the `tmn` script
+- **Linux:** `xclip` for the tmux clipboard
+- **macOS:** install with [Homebrew](https://brew.sh):
 
-- git, stow, neovim, tmux, zsh
-- fzf, fd, ripgrep, tree, lazygit
-- xclip (tmux copies to the system clipboard with it)
-- bash 4 or newer (the `tmn` script needs it)
+  ```bash
+  brew install stow neovim tmux bash fzf fd ripgrep tree lazygit
+  brew install --cask font-jetbrains-mono-nerd-font
+  ```
+
+  Alacritty is not installable from Homebrew anymore. Get it from the [releases page](https://github.com/alacritty/alacritty/releases).
 
 ## Install
 
 Clone the repo to `~/.dotfiles`, since the zsh config expects it there.
 
-See what stow would do, without changing anything:
+See what would be linked, without changing anything:
 
 ```bash
 cd ~/.dotfiles
-stow -nv -t ~ */
+./install.sh --dry-run
 ```
 
 Then link everything:
 
 ```bash
-stow -t ~ */
+./install.sh
 ```
 
-- `-t ~` links into `$HOME`.
-- `*/` means every folder in this repo.
-- `-nv` simulates and prints what would happen.
+The script stows the shared packages plus `os-linux` or `os-darwin`, depending on the machine. It is safe to run again.
 
-To link a single folder:
-
-```bash
-stow -t ~ <folder_name>
-```
+To link a single package by hand: `stow -t ~ <package>`.
 
 ### git identities
 

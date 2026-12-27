@@ -1,10 +1,13 @@
-# import = ["~/.config/alacritty/themes/themes/wombat.toml"]
+# os.toml (font, OS keybindings) comes from the os-<name> package; skipped if missing.
+# Values set in this file win over the import, so keep OS-specific keys out of here.
+[general]
+import = ["~/.config/alacritty/os.toml"]
 
 [terminal]
 shell = { program = "/bin/zsh" }
 
 [window]
-opacity = 1
+opacity = 1.0
 startup_mode = "Maximized"
 padding = { x = 4, y = 4 }
 decorations_theme_variant = "Dark"
@@ -48,18 +51,5 @@ magenta = "#c0b4d3"
 cyan    = "#9fcac5"
 white   = "#dfe1e4"
 
-[font]
-#normal = { family = "HackNerd Font", style = "Regular" }
-normal = { family = "JetBrains Mono", style = "Regular" }
-#normal = { family = "Iosevka Nerd Font", style = "Regular" }
-size = 11.5
-offset = { x = 0, y = 0 }
-
 [env]
 TERM = "xterm-256color"
-
-[keyboard]
-bindings = [
-  { key = "PageUp", action = "ScrollLineUp" },
-  { key = "PageDown", action = "ScrollLineDown" },
-]

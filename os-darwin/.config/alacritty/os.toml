@@ -1,0 +1,23 @@
+[window]
+option_as_alt = "Both"    # use Option as Alt, for tmux/fzf/nvim Alt keybinds
+
+[font]
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+#normal = { family = "Hack Nerd Font", style = "Regular" }
+#normal = { family = "IosevkaTerm Nerd Font", style = "Regular" }
+#normal = { family = "Iosevka Nerd Font", style = "Regular" }
+#normal = { family = "Ioskeley Mono", style = "Regular" }
+size = 13
+offset = { x = 0, y = 1 }          # extra line spacing
+glyph_offset = { x = 0, y = 1 }    # keeps glyphs centered in the taller line
+
+[keyboard]
+bindings = [
+  { key = "PageUp", action = "ScrollLineUp" },
+  { key = "PageDown", action = "ScrollLineDown" },
+  # Option+Arrow: jump by word
+  { key = "Left", mods = "Alt", chars = "\u001bb" },
+  { key = "Right", mods = "Alt", chars = "\u001bf" },
+  # Option+Backspace: delete previous word
+  { key = "Back", mods = "Alt", chars = "\u001b\u007f" },
+]

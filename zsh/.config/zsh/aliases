@@ -3,7 +3,6 @@
 # system
 alias shutdown='sudo shutdown -h now'
 alias reboot='sudo reboot'
-alias suspend='sudo pm-suspend'
 
 # ls
 alias ls='ls --color=auto'
@@ -19,7 +18,7 @@ alias mv='mv -iv'
 alias rm='rm -iv'
 
 # grep
-alias grep="grep -P -i --color=auto"
+alias grep='grep --color=auto'
 
 # configs
 alias envcfg='vim $DOTFILES/zsh/.zshenv'
@@ -28,8 +27,8 @@ alias aliascfg='vim $DOTFILES/zsh/.config/zsh/aliases'
 alias alaccfg='vim $DOTFILES/alacritty/.config/alacritty/alacritty.toml'
 alias tmuxcfg='vim $DOTFILES/tmux/.config/tmux/tmux.conf'
 alias nvimcfg='vim $DOTFILES/nvim/.config/nvim'
-alias sshcfg='vim $DOTFILES/ssh/.ssh/config'
-alias zshsrc='source $DOTFILES/zsh/.config/zsh/.zshrc'
+alias sshcfg='vim ~/.ssh/config'
+alias zshsrc='exec zsh'
 
 # cd
 alias ..='cd ..'
@@ -78,21 +77,9 @@ alias gm='git merge'
 alias gst='git stash'
 alias gc='git commit'
 
-# xbps-install
-alias xu='sudo xbps-install -Suv'
-alias xi='sudo xbps-install -Sv'
-alias xr='sudo xbps-remove -v'
-alias xq='xbps-query -v'
-
 #vim
 alias vim='nvim'
 
-#fonts
-alias fonts='fc-cache -f -v'
-
 # others
 alias printpath='echo $PATH | tr ":" "\\n"'
-alias history='history | fzf'
-alias fe='thunar'
-alias open='xdg-open'
 alias bake='mbake'
