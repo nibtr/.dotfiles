@@ -25,8 +25,9 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 zstyle ':completion:*' complete-options true
 zstyle ':completion:*' file-sort modification
 
-zstyle ':completion:*:*:*:*:corrections' format '%F{yellow}!- %d (errors: %e) -!%f'
-zstyle ':completion:*:*:*:*:descriptions' format '%F{blue}-- %D %d --%f'
+# Plain text only: fzf-tab shows color codes literally
+zstyle ':completion:*:*:*:*:corrections' format '[%d (errors: %e)]'
+zstyle ':completion:*:*:*:*:descriptions' format '[%d]'
 zstyle ':completion:*:*:*:*:messages' format ' %F{purple} -- %d --%f'
 zstyle ':completion:*:*:*:*:warnings' format ' %F{red}-- no matches found --%f'
 
