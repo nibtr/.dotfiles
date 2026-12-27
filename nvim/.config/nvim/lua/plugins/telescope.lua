@@ -1,3 +1,27 @@
+local BINARY_CHECK_BYTES = 8000 -- same as git
+
+-- Telescope skips its own binary check when the extension has a known filetype
+-- (.pdf, or a .ts video), so check the content too. Returning false stops the preview.
+local function skip_binary_preview(filepath, bufnr, opts)
+	local file = io.open(filepath, "rb")
+	if not file then
+		return true
+	end
+	local head = file:read(BINARY_CHECK_BYTES) or ""
+	file:close()
+
+	if opts.ft ~= "pdf" and not head:find("\0", 1, true) then
+		return true
+	end
+	require("telescope.previewers.utils").set_preview_message(
+		bufnr,
+		opts.winid,
+		"Binary cannot be previewed",
+		opts.preview.msg_bg_fillchar
+	)
+	return false
+end
+
 return {
 	"nvim-telescope/telescope.nvim",
 	event = "VeryLazy",
@@ -19,27 +43,6 @@ return {
 		},
 	},
 	config = function()
-		-- ignore binary files
-		-- local previewers = require('telescope.previewers')
-		-- local Job = require('plenary.job')
-		-- local new_maker = function(filepath, bufnr, opts)
-		--   filepath = vim.fn.expand(filepath)
-		--   Job:new({
-		--     command = 'file',
-		--     args = { '--mime-type', '-b', filepath },
-		--     on_exit = function(j)
-		--       local mime_type = vim.split(j:result()[1], '/')[1]
-		--       if mime_type == 'text' then
-		--         previewers.buffer_previewer_maker(filepath, bufnr, opts)
-		--       else
-		--         -- maybe we want to write something to the buffer here
-		--         vim.schedule(function()
-		--           vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, { 'BINARY' })
-		--         end)
-		--       end
-		--     end,
-		--   }):sync()
-		-- end
 		local telescope = require("telescope")
 		local actions = require("telescope.actions")
 		local action_layout = require("telescope.actions.layout")
@@ -50,7 +53,7 @@ return {
 
 		telescope.setup({
 			defaults = {
-				-- buffer_previewer_maker = new_maker,
+				preview = { filetype_hook = skip_binary_preview },
 				layout_strategy = "horizontal",
 				layout_config = {
 					horizontal = {
