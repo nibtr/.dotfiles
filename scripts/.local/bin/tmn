@@ -61,7 +61,7 @@ mkdir -p "$dir" || exit 1
 printf '%s\n%s\n' "$base" "$dir" >> "$HIST"
 tail -n 1000 "$HIST" > "$HIST.tmp" && mv "$HIST.tmp" "$HIST"
 
-sname=$(basename "$dir" | tr '.:' '__')
+sname=$("$(dirname "$0")/tmux-session-name" "$dir") || exit 1
 
 tmux has-session -t "=$sname" 2>/dev/null ||
   tmux new-session -ds "$sname" -c "$dir"

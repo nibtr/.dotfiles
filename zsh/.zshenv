@@ -11,9 +11,7 @@ export ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 export DOTFILES="$HOME/.dotfiles"
 
 # ls colors
-LS_COLORS=$LS_COLORS:'di=1;34:'
-LS_COLORS=$LS_COLORS:'ln=0;33:'
-export LS_COLORS
+export LS_COLORS='di=1;34:ln=0;33'
 
 # Cargo
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
@@ -22,34 +20,6 @@ export LS_COLORS
 export TIMEFMT=$'\n----------------\ntotal %E\nusr   %U\nsys   %S'
 
 # fzf
-# export FZF_DEFAULT_OPTS="--height 75% \
-# --border sharp \
-# --layout reverse \
-# --color '$FZF_COLORS' \
-# --prompt '∷ ' \
-# --pointer ▶ \
-# --marker ⇒"
-# export FZF_DEFAULT_OPTS="
-#     --height=99%
-#     --layout=reverse
-#     --pointer='█'
-#     --scrollbar='▌'
-#     --highlight-line
-#     --color=hl:#f3be7c
-#     --color=bg:-1
-#     --color=gutter:-1
-#     --color=bg+:#252530
-#     --color=fg+:#aeaed1
-#     --color=hl+:#f3be7c
-#     --color=border:#606079
-#     --color=prompt:#bb9dbd
-#     --color=query:#aeaed1:bold
-#     --color=pointer:#aeaed1
-#     --color=scrollbar:#aeaed1
-#     --color=info:#f3be7c
-#     --color=spinner:#7fa563
-#     "
-
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --strip-cwd-prefix --exclude .git --exclude node_modules'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -n 10'"

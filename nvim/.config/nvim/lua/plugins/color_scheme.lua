@@ -6,7 +6,7 @@ return {
 		lazy = true,
 		name = "gruvbox",
 		opts = {
-			terminal_color = true,
+			terminal_colors = true,
 			-- transparent_mode = true,
 			underline = true,
 			undercurl = true,

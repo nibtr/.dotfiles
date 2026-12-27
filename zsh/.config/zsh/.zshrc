@@ -23,6 +23,7 @@ zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 
 # Snippets
+zinit snippet OMZL::git.zsh  # git_current_branch, used by the git plugin's aliases
 zinit snippet OMZP::git
 
 # History (set here, not in .zshenv)

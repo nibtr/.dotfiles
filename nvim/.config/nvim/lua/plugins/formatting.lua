@@ -36,7 +36,7 @@ return {
         go = { "goimports", "gofmt" },
         rust = { "rustfmt", lsp_format = "fallback" },
         lua = { 'stylua' },
-        python = { 'isort', 'black', stop_after_first = true },
+        python = { 'isort', 'black' },
         javascript = { 'prettierd' },
         typescript = { 'prettierd' },
         typescriptreact = { 'prettierd' },
@@ -45,15 +45,14 @@ return {
         css = { 'prettierd' },
         json = { 'jq' },
         yaml = { 'prettierd' },
-        markdown = { 'prettierd', lsp_format = "fallback" },
+        markdown = { 'prettierd', 'codespell', lsp_format = "fallback" },
+        text = { 'codespell', 'trim_whitespace' },
         c = { "clang_format" },
         cpp = { "clang_format" },
         java = { "google-java-format" },
         ocaml = { "ocamlformat" },
         make = { "bake" },
         makefile = { "bake" },
-        -- Use the "*" filetype to run formatters on all filetypes.
-        ["*"] = { "codespell" },
         -- Use the "_" filetype to run formatters on filetypes that don't
         -- have other formatters configured.
         ["_"] = { "trim_whitespace" },

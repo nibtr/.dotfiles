@@ -1,5 +1,5 @@
--- reload config
-vim.keymap.set("n", "<leader><S-r>", "<cmd>:source ~/.config/nvim/init.lua<CR>")
+-- reload config: restarts nvim and restores the session
+vim.keymap.set("n", "<leader><S-r>", "<cmd>restart<CR>", { desc = "[R]estart nvim" })
 
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv") -- move line up
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv") -- move line down
@@ -21,12 +21,12 @@ vim.keymap.set("n", "<leader>d", '"_d', { desc = "[D]elete without yanking" })
 vim.keymap.set("v", "<leader>d", '"_d', { desc = "[D]elete without yanking" })
 
 -- map Ctrl-C to Esc
+-- (not in cmdline mode: a mapped <Esc> there runs the command instead of cancelling)
 vim.keymap.set("n", "<C-c>", "<Esc>")
 vim.keymap.set("i", "<C-c>", "<Esc>")
 vim.keymap.set("v", "<C-c>", "<Esc>")
 vim.keymap.set("s", "<C-c>", "<Esc>")
 vim.keymap.set("x", "<C-c>", "<Esc>")
-vim.keymap.set("c", "<C-c>", "<Esc>")
 vim.keymap.set("o", "<C-c>", "<Esc>")
 vim.keymap.set("l", "<C-c>", "<Esc>")
 
@@ -46,7 +46,7 @@ vim.keymap.set("n", "g*", "g*zz", { silent = true })
 -- "very magic" (less escaping needed) regexes by default
 vim.keymap.set("n", "?", "?\\v")
 vim.keymap.set("n", "/", "/\\v")
-vim.keymap.set("c", "%s/", "%sm/")
+vim.keymap.set("c", "%s/", "%s/\\v")
 
 -- remap buffers
 vim.keymap.set("n", "]b", "<cmd>bnext<CR>") -- next buffer
