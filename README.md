@@ -16,9 +16,7 @@ These are my main configs:
 
 - [neovim config](https://github.com/jarng/.dotfiles/tree/main/nvim/.config/nvim)
 - zsh config
-- i3 config
 - alacritty config
-- rofi config
 - custom scripts
 
 There are also other configs (that I don't use often).

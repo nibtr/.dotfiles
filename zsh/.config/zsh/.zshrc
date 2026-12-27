@@ -23,6 +23,7 @@ zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 
 # Snippets
+zinit snippet OMZL::git.zsh  # git_current_branch, used by the git plugin's aliases
 zinit snippet OMZP::git
 
 # Zsh Options
@@ -48,6 +49,9 @@ source $XDG_CONFIG_HOME/zsh/completion.zsh
 # Aliases
 source $XDG_CONFIG_HOME/zsh/aliases
 
+# Functions
+source $XDG_CONFIG_HOME/zsh/functions.zsh
+
 # Start ssh-agent
 source $XDG_CONFIG_HOME/zsh/ssh_agent.zsh
 
@@ -63,8 +67,17 @@ _fzf_compgen_dir() {
     fd --type=d --hidden --exclude .git . "$1"
 }
 
-# nvm
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+# nvm: loading it is slow, so put the newest installed node on PATH
+# and only load nvm itself the first time it is used
+path=($NVM_DIR/versions/node/*/bin(N/nOn[1]) $path)
+if [[ -s "$NVM_DIR/nvm.sh" ]]; then
+  nvm() {
+    unfunction nvm
+    source "$NVM_DIR/nvm.sh"
+    [[ -s "$NVM_DIR/bash_completion" ]] && source "$NVM_DIR/bash_completion"
+    nvm "$@"
+  }
+fi
 
 # opam (ocaml)
 [[ ! -r "$HOME/.opam/opam-init/init.zsh" ]] || source "$HOME/.opam/opam-init/init.zsh" > /dev/null 2> /dev/null
@@ -74,7 +87,5 @@ _fzf_compgen_dir() {
 (( ! ${+functions[p10k]} )) || p10k finalize
 
 # [ -s "/Users/hieu/.bun/_bun" ] && source "/Users/hieu/.bun/_bun"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
 # bun completions
-[ -s "/home/tokio/.bun/_bun" ] && source "/home/tokio/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"

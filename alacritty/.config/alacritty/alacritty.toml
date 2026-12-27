@@ -12,6 +12,10 @@ decorations_theme_variant = "Dark"
 [scrolling]
 multiplier = 5
 
+[colors]
+# Bold text stays the same color instead of jumping to harsh bright variants
+draw_bold_text_with_bright_colors = false
+
 [colors.primary]
 background = "#181818"
 foreground = "#c6c8cc"

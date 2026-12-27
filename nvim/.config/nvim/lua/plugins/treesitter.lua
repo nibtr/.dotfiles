@@ -24,6 +24,10 @@ return {
 			---@param buf integer
 			---@param language string
 			local function treesitter_try_attach(buf, language)
+				-- a parser install can finish after the buffer was closed
+				if not vim.api.nvim_buf_is_valid(buf) then
+					return
+				end
 				-- check if parser exists and load it
 				if not vim.treesitter.language.add(language) then
 					return
@@ -33,12 +37,15 @@ return {
 
 				-- enables treesitter based folds
 				-- for more info on folds see `:help folds`
-				vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-				vim.wo.foldmethod = "expr"
-				vim.wo.foldlevel = 99
+				-- set on the windows showing this buffer: focus may have moved during an install
+				for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+					vim.wo[win][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+					vim.wo[win][0].foldmethod = "expr"
+					vim.wo[win][0].foldlevel = 99
+				end
 
 				-- enables treesitter based indentation
-				vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+				vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 			end
 
 			local available_parsers = require("nvim-treesitter").get_available()

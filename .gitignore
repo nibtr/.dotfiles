@@ -8,6 +8,13 @@ agent-environment
 console-ninja
 bunx
 
+# names and emails, kept out of this public repo
+git/.config/git/identity-*
+
 # binary/scripts
 tmux/.config/tmux/plugins/
-i3blocks/.config/i3blocks/scripts/
+
+# tool symlinks created by installers in ~/.local/bin
+scripts/.local/bin/claude
+scripts/.local/bin/codegraph
+scripts/.local/bin/graphify

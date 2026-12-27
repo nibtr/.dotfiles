@@ -104,7 +104,6 @@ return {
 		opts = function()
 			local actions = require("diffview.actions")
 			return {
-				enhanced_diff_hl = true,
 				keymaps = {
 					view = {
 						{ "n", "-", actions.toggle_stage_entry, { desc = "Stage / unstage this file" } },

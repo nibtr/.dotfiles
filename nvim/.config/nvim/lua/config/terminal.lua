@@ -1,10 +1,12 @@
+local set = vim.opt_local
+
 -- Set local settings for terminal buffers
 vim.api.nvim_create_autocmd("TermOpen", {
 	group = vim.api.nvim_create_augroup("custom-term-open", {}),
 	callback = function()
-		vim.wo[0][0].number = false
-		vim.wo[0][0].relativenumber = false
-		vim.wo[0][0].scrolloff = 0
+		set.number = false
+		set.relativenumber = false
+		set.scrolloff = 0
 	end,
 })
 
@@ -15,7 +17,7 @@ vim.keymap.set("t", "<esc><esc>", "<c-\\><c-n>")
 vim.keymap.set("n", ",st", function()
 	vim.cmd.new()
 	vim.cmd.wincmd("J")
-	vim.api.nvim_win_resize(0, -1, 12, {})
+	vim.api.nvim_win_set_height(0, 12)
 	vim.wo.winfixheight = true
 	vim.cmd.term()
 end)

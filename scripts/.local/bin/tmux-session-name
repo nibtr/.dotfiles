@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Print the tmux session name to use for a directory (shared by tms and tmn).
+# Uses the directory's name, or parent-name when a session with that name is
+# already open for a different directory.
+
+dir=$(cd "$1" && pwd -P) || exit 1
+
+# tmux does not allow . and : in session names
+name=$(basename "$dir" | tr '.:' '__')
+
+open_path=$(tmux display-message -p -t "=$name:" '#{session_path}' 2>/dev/null)
+if [[ -n $open_path ]]; then
+    # resolve symlinks and double slashes; keep the raw path if it is gone
+    open_path=$(cd "$open_path" 2>/dev/null && pwd -P || echo "$open_path")
+    # a session started in a subdirectory still belongs to this directory
+    if [[ "$open_path/" != "$dir/"* ]]; then
+        name="$(basename "$(dirname "$dir")" | tr '.:' '__')-$name"
+    fi
+fi
+
+echo "$name"

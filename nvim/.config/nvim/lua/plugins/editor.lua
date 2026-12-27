@@ -30,14 +30,12 @@ return {
 			})
 			require("which-key").add({
 				{ "<leader>c", group = "[C]ode", mode = { "n", "x" } },
-				{ "<leader>d", group = "[D]ocument" },
 				{ "<leader>f", group = "[F]ind" },
 				{ "<leader>r", group = "[R]ename" },
 				{ "<leader>w", group = "[W]orkspace" },
 				{ "<leader>h", group = "Git [Hunk]", mode = { "n", "v" } },
 				{ "<leader>/", group = "Fuzzy search" },
 				{ "<leader>e", group = "[E]xplorer (netrw)" },
-				{ "<leader>d", group = "[D]elete current buffer" },
 			})
 		end,
 	},
@@ -69,4 +67,21 @@ return {
 	--     })
 	--   end,
 	-- },
+
+	{
+		"OXY2DEV/markview.nvim",
+		lazy = false,
+		config = function()
+			require("markview").setup({
+				preview = { enable = false },
+			})
+
+			vim.api.nvim_set_keymap(
+				"n",
+				"<leader>mv",
+				"<CMD>Markview splitToggle<CR>",
+				{ desc = "Toggles `splitview` for current buffer." }
+			)
+		end,
+	},
 }

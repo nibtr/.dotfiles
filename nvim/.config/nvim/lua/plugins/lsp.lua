@@ -155,7 +155,12 @@ return {
 				},
 			}
 
-			require("mason-tool-installer").setup({ ensure_installed = vim.tbl_keys(servers) })
+			-- Formatters used in formatting.lua that are not already installed another way
+			local formatters = { "prettierd", "isort", "black", "clang-format", "codespell", "mbake" }
+
+			require("mason-tool-installer").setup({
+				ensure_installed = vim.list_extend(vim.tbl_keys(servers), formatters),
+			})
 
 			for name, server in pairs(servers) do
 				vim.lsp.config(name, server)
