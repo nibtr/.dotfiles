@@ -7,6 +7,11 @@ endif
 set background=dark
 let g:colors_name = "yourmom" " hehe :)
 
+" Truecolor is required for the hex values; cterm values are only a fallback.
+if has("termguicolors")
+  set termguicolors
+endif
+
 " ======================
 " Palette
 " ======================
@@ -27,8 +32,14 @@ let s:visual    = ["#3b4556", "238"]
 let s:keyword  = ["#88b8b2", "109"]  " teal
 let s:function = ["#8fadcb", "110"]  " blue
 let s:string   = ["#9dba8c", "108"]  " green
-let s:type     = ["#d2bd8e", "180"]  " gold
-let s:comment  = ["#8a8880", "244"]
+let s:type     = ["#d2bd8e", "180"]  " gold (UI: search, warnings, line number)
+let s:type_dim = ["#c4b088", "180"]  " quieter gold, used only if type colour is on
+let s:comment  = ["#848b96", "245"]  " cool gray, matches the rest of the palette
+
+" Optional accents. Point these at an accent to turn them on.
+let s:keyword_color = s:keyword      " s:white = no keyword colour (quietest)
+let s:literal_color = s:white        " s:type  = make numbers/booleans stand out
+let s:type_color    = s:white        " s:type_dim = gold types (currently off)
 
 " Diagnostics
 let s:error   = ["#d98383", "174"]
@@ -36,11 +47,11 @@ let s:warning = s:type
 let s:info    = s:function
 let s:hint    = s:gray
 
-" Diff backgrounds
-let s:diff_add    = ["#26332a", "22"]
-let s:diff_delete = ["#3d2a2e", "52"]
-let s:diff_change = ["#252f3d", "17"]
-let s:diff_text   = ["#344660", "24"]
+" Diff backgrounds (cterm values are dark greys; the 256 palette has no tints)
+let s:diff_add    = ["#26332a", "236"]
+let s:diff_delete = ["#3d2a2e", "237"]
+let s:diff_change = ["#252f3d", "236"]
+let s:diff_text   = ["#344660", "238"]
 
 " Styles
 let s:bold      = "bold"
@@ -85,63 +96,93 @@ endfunction
 " UI
 " ======================
 call s:hl("Normal",      { "fg": s:white, "bg": s:black })
+call s:hl("NormalNC",    { "fg": s:white, "bg": s:black })
 call s:hl("NormalFloat", { "fg": s:white, "bg": s:bg_alt })
 call s:hl("FloatBorder", { "fg": s:gray,  "bg": s:bg_alt })
+call s:hl("FloatTitle",  { "fg": s:function, "bg": s:bg_alt, "style": s:bold })
 
-call s:hl_many(["CursorLine", "ColorColumn"], { "bg": s:bg_alt })
+call s:hl("Cursor",       { "fg": s:black, "bg": s:white })
+call s:hl("lCursor",      { "fg": s:black, "bg": s:white })
+call s:hl("TermCursor",   { "fg": s:black, "bg": s:white })
+call s:hl_many(["CursorLine", "CursorColumn", "ColorColumn"], { "bg": s:bg_alt })
 call s:hl("MatchParen", { "fg": s:white, "bg": s:visual, "style": s:bold })
 
 call s:hl("LineNr",       { "fg": s:gray })
 call s:hl("CursorLineNr", { "fg": s:type, "style": s:bold })
 call s:hl("SignColumn",   { "fg": s:gray, "bg": s:black })
-call s:hl("WinSeparator", { "fg": s:bg_ui })
-call s:hl("VertSplit",    { "fg": s:bg_ui })
+call s:hl("WinSeparator", { "fg": s:reference })
+call s:hl("VertSplit",    { "fg": s:reference })
 call s:hl("EndOfBuffer",  { "fg": s:black })
 call s:hl("NonText",      { "fg": s:reference })
 call s:hl("Whitespace",   { "fg": s:reference })
+call s:hl("SpecialKey",   { "fg": s:reference })
+call s:hl("Conceal",      { "fg": s:gray })
 
 call s:hl("StatusLine",   { "fg": s:white, "bg": s:bg_ui })
 call s:hl("StatusLineNC", { "fg": s:gray,  "bg": s:bg_alt })
+call s:hl("WinBar",       { "fg": s:white, "bg": s:black })
+call s:hl("WinBarNC",     { "fg": s:gray,  "bg": s:black })
+
+call s:hl("TabLine",     { "fg": s:gray,  "bg": s:bg_alt })
+call s:hl("TabLineSel",  { "fg": s:white, "bg": s:bg_ui, "style": s:bold })
+call s:hl("TabLineFill", { "bg": s:bg_alt })
 
 call s:hl("Pmenu",      { "fg": s:white, "bg": s:bg_alt })
-call s:hl("PmenuSel",   { "fg": s:white, "bg": s:visual, "style": s:bold })
+call s:hl_many(["PmenuSel", "WildMenu"],
+      \ { "fg": s:white, "bg": s:visual, "style": s:bold })
 call s:hl("PmenuSbar",  { "bg": s:bg_ui })
 call s:hl("PmenuThumb", { "bg": s:visual })
 
-call s:hl("Visual",     { "bg": s:visual })
-call s:hl("FoldColumn", { "fg": s:gray, "bg": s:black })
-call s:hl("Folded",     { "fg": s:gray, "bg": s:bg_alt })
+call s:hl("Visual",       { "bg": s:visual })
+call s:hl("QuickFixLine", { "bg": s:visual })
+call s:hl("FoldColumn",   { "fg": s:gray, "bg": s:black })
+call s:hl("Folded",       { "fg": s:gray, "bg": s:bg_alt })
 
-call s:hl_many(["Search", "CurSearch"], { "fg": s:black, "bg": s:type })
-call s:hl("IncSearch", { "fg": s:black, "bg": s:function })
+" Current match is distinct from the other matches
+call s:hl("Search",    { "fg": s:black, "bg": s:type })
+call s:hl("CurSearch", { "fg": s:black, "bg": s:function, "style": s:bold })
+call s:hl_many(["IncSearch", "Substitute"],
+      \ { "fg": s:black, "bg": s:function })
 
 " ======================
 " Syntax (Vim + Tree-sitter)
-" Keywords teal, functions blue, strings green, types gold (see TYPES ACCENT).
-" Everything else is plain text; punctuation is dimmed gray.
-" Gold is also used for UI accents (search, warnings, line number).
+" Keywords teal, function definitions blue, strings green.
+" Everything else is plain text, including types; punctuation is dimmed gray.
+" Gold is reserved for UI (search, warnings, line number, command mode).
+"
+" Tree-sitter captures fall back automatically (@keyword.return -> @keyword,
+" @function.method -> @function, etc.), so only the base captures are set,
+" plus the ones that deliberately differ.
 " ======================
 call s:hl_many(["Comment", "@comment"], { "fg": s:comment, "style": s:italic })
 call s:hl_many(["String", "@string", "Character", "@character"],
       \ { "fg": s:string })
 call s:hl_many(["Identifier", "@variable", "@variable.parameter",
-      \ "@variable.member", "@property", "@field", "@parameter"],
+      \ "@variable.member", "@property"],
       \ { "fg": s:white })
 
-call s:hl_many(["Function", "@function", "@function.method",
-      \ "@function.call", "@function.builtin", "@constructor"],
+" Definitions are blue, calls are plain, so you can scan a file by what's defined
+call s:hl_many(["Function", "@function", "@function.method"],
       \ { "fg": s:function })
+call s:hl_many(["@function.call", "@function.method.call",
+      \ "@function.builtin", "@constructor"],
+      \ { "fg": s:white })
 
-call s:hl_many(["Statement", "@keyword", "@conditional", "@repeat",
-      \ "@keyword.return", "@keyword.function", "@keyword.import"],
-      \ { "fg": s:keyword, "style": s:bold })
+" Keywords: colour only, no bold. Add "style": s:bold for more weight.
+call s:hl_many(["Statement", "Keyword", "Conditional", "Repeat", "Label",
+      \ "Exception", "@keyword"],
+      \ { "fg": s:keyword_color })
 
-" TYPES ACCENT: change s:type to s:white to turn the gold off
-call s:hl_many(["Type", "@type", "@type.builtin", "@type.definition"], { "fg": s:type })
+" Types are plain by default. Gold is reserved for UI "look here" signals.
+" Set s:type_color = s:type_dim in the palette to colour types gold.
+call s:hl_many(["Type", "@type", "@type.builtin", "@type.definition"],
+      \ { "fg": s:type_color })
 
 call s:hl_many(["Constant", "@constant", "@constant.builtin",
-      \ "Number", "Float", "Boolean", "@number", "@float", "@boolean",
-      \ "PreProc", "Special", "SpecialChar", "@string.escape",
+      \ "Number", "Float", "Boolean", "@number", "@number.float", "@boolean"],
+      \ { "fg": s:literal_color })
+
+call s:hl_many(["PreProc", "Special", "SpecialChar", "@string.escape",
       \ "@tag", "@attribute", "@module"],
       \ { "fg": s:white })
 
@@ -154,6 +195,19 @@ call s:hl("Directory", { "fg": s:function })
 
 call s:hl("Underlined", { "style": s:underline })
 call s:hl("Todo", { "fg": s:white, "style": s:bold . "," . s:italic })
+
+" ======================
+" Markdown
+" ======================
+call s:hl("@markup.heading",    { "fg": s:function, "style": s:bold })
+call s:hl("@markup.strong",     { "style": s:bold })
+call s:hl("@markup.italic",     { "style": s:italic })
+call s:hl("@markup.strikethrough", { "fg": s:gray })
+call s:hl("@markup.raw",        { "fg": s:string })
+call s:hl("@markup.link",       { "fg": s:function })
+call s:hl("@markup.link.url",   { "fg": s:dim, "style": s:underline })
+call s:hl("@markup.list",       { "fg": s:dim })
+call s:hl("@markup.quote",      { "fg": s:comment, "style": s:italic })
 
 " ======================
 " Diff
@@ -184,7 +238,7 @@ call s:hl_many(["SpellCap", "SpellLocal", "SpellRare"],
 " ======================
 call s:hl("TreesitterContext",           { "bg": s:bg_alt })
 call s:hl("TreesitterContextLineNumber", { "fg": s:gray, "bg": s:bg_alt })
-call s:hl("TreesitterContextSeparator",  { "fg": s:bg_ui })
+call s:hl("TreesitterContextSeparator",  { "fg": s:reference })
 
 " ======================
 " Neo-tree
