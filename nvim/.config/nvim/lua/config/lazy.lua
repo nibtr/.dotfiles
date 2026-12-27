@@ -28,7 +28,7 @@ require("lazy").setup({
 		{ import = "plugins" },
 	},
 	install = {
-		colorscheme = { "yourmom" },
+		colorscheme = { "custom-0" },
 	},
 	-- automatically check for plugin updates
 	checker = {

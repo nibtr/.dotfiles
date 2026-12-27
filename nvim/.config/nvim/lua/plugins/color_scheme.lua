@@ -1,5 +1,4 @@
--- The active theme is colors/yourmom.vim. These only load when picked
--- (:colorscheme or <leader>th).
+-- These only load when picked (:colorscheme or <leader>th).
 return {
 	{
 		"ellisonleao/gruvbox.nvim",

@@ -5,7 +5,7 @@ if exists("syntax_on")
 endif
 
 set background=dark
-let g:colors_name = "custom"
+let g:colors_name = "custom-2"
 
 " ======================
 " Palette

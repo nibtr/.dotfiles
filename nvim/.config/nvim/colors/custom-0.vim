@@ -5,7 +5,7 @@ if exists("syntax_on")
 endif
 
 set background=dark
-let g:colors_name = "yourmom" " hehe :)
+let g:colors_name = "custom-0" " hehe :)
 
 " Truecolor is required for the hex values; cterm values are only a fallback.
 if has("termguicolors")
@@ -39,7 +39,7 @@ let s:comment  = ["#848b96", "245"]  " cool gray, matches the rest of the palett
 " Optional accents. Point these at an accent to turn them on.
 let s:keyword_color = s:keyword      " s:white = no keyword colour (quietest)
 let s:literal_color = s:white        " s:type  = make numbers/booleans stand out
-let s:type_color    = s:white        " s:type_dim = gold types (currently off)
+let s:type_color    = s:type_dim     " s:white = no color
 
 " Diagnostics
 let s:error   = ["#d98383", "174"]
