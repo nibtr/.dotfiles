@@ -27,9 +27,8 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 	pattern = "*",
 	callback = function()
 		if vim.fn.line("'\"") > 1 and vim.fn.line("'\"") <= vim.fn.line("$") then
-			-- except for in git commit messages
-			-- https://stackoverflow.com/questions/31449496/vim-ignore-specifc-file-in-autocommand
-			if not vim.fn.expand("%:p"):find(".git", 1, true) then
+			-- except in git commit messages and rebase lists
+			if not vim.tbl_contains({ "gitcommit", "gitrebase" }, vim.bo.filetype) then
 				vim.cmd('exe "normal! g\'\\""')
 			end
 		end
