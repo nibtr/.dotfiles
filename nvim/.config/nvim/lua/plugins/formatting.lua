@@ -49,8 +49,6 @@ return {
         text = { 'codespell', 'trim_whitespace' },
         c = { "clang_format" },
         cpp = { "clang_format" },
-        java = { "google-java-format" },
-        ocaml = { "ocamlformat" },
         make = { "bake" },
         makefile = { "bake" },
         -- Use the "_" filetype to run formatters on filetypes that don't
