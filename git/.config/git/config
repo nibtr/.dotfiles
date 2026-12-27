@@ -1,0 +1,21 @@
+# Identities live in untracked files next to this one (see README).
+# No fallback: outside these folders git asks instead of guessing an email.
+[user]
+	useConfigOnly = true
+[includeIf "gitdir:~/work/"]
+	path = ~/.config/git/identity-work
+[includeIf "gitdir:~/personal/"]
+	path = ~/.config/git/identity-personal
+[includeIf "gitdir:~/.dotfiles/"]
+	path = ~/.config/git/identity-personal
+
+[push]
+	autoSetupRemote = true   # plain `git push` works on a new branch
+[fetch]
+	prune = true             # drop remote branches that were deleted
+[branch]
+	sort = -committerdate    # recent branches first
+[merge]
+	conflictStyle = zdiff3   # show the common ancestor in conflicts
+[rerere]
+	enabled = true           # remember and reuse conflict resolutions

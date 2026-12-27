@@ -8,6 +8,9 @@ agent-environment
 console-ninja
 bunx
 
+# names and emails, kept out of this public repo
+git/.config/git/identity-*
+
 # binary/scripts
 tmux/.config/tmux/plugins/
 

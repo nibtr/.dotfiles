@@ -13,11 +13,12 @@ My macOS dotfiles, for backup and a consistent setup across machines. They are m
 | Folder       | What it is                                                   |
 | ------------ | ------------------------------------------------------------ |
 | `alacritty`  | Terminal config                                              |
+| `git`        | Global git config                                            |
 | `nvim`       | [Neovim config](nvim/.config/nvim)                           |
 | `scripts`    | Custom tmux and cheat sheet scripts, linked to `~/.local/bin` |
 | `tmux`       | tmux config                                                  |
 | `wallpapers` | Wallpapers, linked to `~/.config/wallpapers`                 |
-| `zsh`        | zsh config, aliases and completion                           |
+| `zsh`        | zsh config, aliases, functions and completion                |
 
 ## Prerequisites
 
@@ -56,6 +57,17 @@ To link a single folder:
 
 ```bash
 stow -t ~ <folder_name>
+```
+
+### git identities
+
+The git config reads the name and email from two files that are not tracked, one for `~/work` and one for `~/personal`:
+
+```bash
+git config -f ~/.config/git/identity-work user.name "..."
+git config -f ~/.config/git/identity-work user.email "..."
+git config -f ~/.config/git/identity-personal user.name "..."
+git config -f ~/.config/git/identity-personal user.email "..."
 ```
 
 ### tmux plugins

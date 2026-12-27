@@ -54,6 +54,9 @@ source $XDG_CONFIG_HOME/zsh/completion.zsh
 # Aliases
 source $XDG_CONFIG_HOME/zsh/aliases
 
+# Functions
+source $XDG_CONFIG_HOME/zsh/functions.zsh
+
 # fzf
 (( $+commands[fzf] )) && source <(fzf --zsh)
 _fzf_compgen_path() {
