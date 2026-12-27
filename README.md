@@ -6,7 +6,7 @@ My macOS dotfiles, for backup and a consistent setup across machines. They are m
 > The configurations are curated to fit my workflow and may not fit everyone else's.
 
 >[!NOTE]
-> This is the `macos` branch. Linux configs (i3, awesome, rofi, picom, ...) are on `main`.
+> This is the `macos` branch. The Linux setup is on `main`.
 
 ## Content
 
@@ -77,6 +77,10 @@ Install [tpm](https://github.com/tmux-plugins/tpm), then press `Ctrl-Space` foll
 ```bash
 git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
 ```
+
+### nvim plugins
+
+Open `nvim`. lazy.nvim installs the plugins at the pinned versions on first start. Use `:Lazy restore` to re-sync to `lazy-lock.json`.
 
 ### zsh
 
