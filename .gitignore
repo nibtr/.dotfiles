@@ -10,3 +10,8 @@ bunx
 
 # binary/scripts
 tmux/.config/tmux/plugins/
+
+# tool symlinks created by installers in ~/.local/bin
+scripts/.local/bin/claude
+scripts/.local/bin/codegraph
+scripts/.local/bin/graphify
