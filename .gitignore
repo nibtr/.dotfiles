@@ -18,3 +18,4 @@ tmux/.config/tmux/plugins/
 scripts/.local/bin/claude
 scripts/.local/bin/codegraph
 scripts/.local/bin/graphify
+.zsh_plugins.zsh

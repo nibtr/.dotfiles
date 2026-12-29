@@ -1,0 +1,6 @@
+# antidote plugin list; order matters. The static .zsh_plugins.zsh is built from this.
+zsh-users/zsh-completions path:src kind:fpath
+$ZDOTDIR/compinit.zsh
+Aloxaf/fzf-tab
+zsh-users/zsh-autosuggestions
+romkatv/powerlevel10k
