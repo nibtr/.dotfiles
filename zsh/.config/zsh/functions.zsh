@@ -1,5 +1,4 @@
 # gco: pick a branch with fzf (recent first); with arguments, plain git checkout
-unalias gco 2>/dev/null  # also defined by the OMZ git plugin
 function gco {
   if (( $# )); then
     git checkout "$@"

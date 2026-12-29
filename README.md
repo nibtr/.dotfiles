@@ -16,7 +16,7 @@ My Linux dotfiles, for backup and a consistent setup across machines. They are m
 | `fonts`      | Nerd fonts, linked to `~/.local/share/fonts`                  |
 | `git`        | Global git config                                             |
 | `nvim`       | [Neovim config](nvim/.config/nvim)                            |
-| `scripts`    | Custom tmux and cheat sheet scripts, linked to `~/.local/bin` |
+| `scripts`    | Custom tmux scripts, linked to `~/.local/bin`                 |
 | `tmux`       | tmux config                                                   |
 | `wallpapers` | Wallpapers, linked to `~/.config/wallpapers`                  |
 | `zsh`        | zsh config, aliases, functions and completion                 |
@@ -27,6 +27,7 @@ Install these with your package manager:
 
 - git, stow, neovim, tmux, zsh
 - fzf, fd, ripgrep, tree, lazygit
+- git-delta (optional): the git config uses it for diffs when installed, plain `less` otherwise
 - xclip (tmux copies to the system clipboard with it)
 - bash 4 or newer (the `tmn` script needs it)
 

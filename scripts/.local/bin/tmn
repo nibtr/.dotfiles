@@ -5,7 +5,6 @@
 ROOTS=("$HOME/personal" "$HOME/work")
 
 HIST="${XDG_DATA_HOME:-$HOME/.local/share}/tmn/history"
-mkdir -p "$(dirname "$HOME/.local/share/tmn/history")"
 mkdir -p "$(dirname "$HIST")"
 touch "$HIST"
 
