@@ -47,8 +47,20 @@ source $XDG_CONFIG_HOME/zsh/aliases
 # Functions
 source $XDG_CONFIG_HOME/zsh/functions.zsh
 
+# Source the output of `<tool> <args>` from a cache instead of forking it every
+# startup. The cache name holds the resolved binary path, which includes the
+# version for Homebrew, so an upgrade builds a fresh file.
+_source_cached() {
+  (( $+commands[$1] )) || return
+  local file="$XDG_CACHE_HOME/zsh/init-${1}-${${commands[$1]:A}//\//_}.zsh"
+  if [[ ! -s $file ]]; then
+    mkdir -p "${file:h}" && "$@" >| "$file" || { rm -f "$file"; return 1 }
+  fi
+  source "$file"
+}
+
 # fzf
-(( $+commands[fzf] )) && source <(fzf --zsh)
+_source_cached fzf --zsh
 _fzf_compgen_path() {
     fd --hidden --exclude .git . "$1"
 }
@@ -85,4 +97,4 @@ path=($HOME/.opencode/bin /opt/homebrew/bin /opt/homebrew/sbin $HOME/.orbstack/b
 export PATH
 
 # direnv: reload .envrc when changing directory (see the top of this file)
-(( $+commands[direnv] )) && emulate zsh -c "$(direnv hook zsh)"
+emulate zsh -c '_source_cached direnv hook zsh'
