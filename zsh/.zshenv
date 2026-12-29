@@ -4,9 +4,6 @@ export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_CACHE_HOME="$HOME/.cache"
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"   # Zsh env
 
-# Zinit plugin manager
-export ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
-
 # Dotfiles
 export DOTFILES="$HOME/.dotfiles"
 

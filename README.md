@@ -86,4 +86,4 @@ Open `nvim`. lazy.nvim installs the plugins at the pinned versions on first star
 
 ### zsh
 
-[zinit](https://github.com/zdharma-continuum/zinit) and the zsh plugins install themselves the first time a shell starts. The prompt config (`.p10k.zsh`) is not tracked, so run `p10k configure` on a new machine.
+[antidote](https://github.com/mattmc3/antidote) installs itself and the zsh plugins listed in `.zsh_plugins.txt` the first time a shell starts. Run `antidote update` to update them. The prompt config (`.p10k.zsh`) is not tracked, so run `p10k configure` on a new machine.
