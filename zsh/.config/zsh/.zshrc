@@ -5,22 +5,12 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-# Add zinit
-[ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"
-[ ! -d $ZINIT_HOME/.git ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
-source "${ZINIT_HOME}/zinit.zsh"
-
-# Load completions
-autoload -Uz compinit; compinit
-_comp_options+=(globdots) # With hidden files
-zinit cdreplay -q
-
-# Plugins
-zinit light Aloxaf/fzf-tab
-zinit ice depth=1; zinit light romkatv/powerlevel10k
-# zinit light zsh-users/zsh-syntax-highlighting
-zinit light zsh-users/zsh-completions
-zinit light zsh-users/zsh-autosuggestions
+# Plugins: antidote builds a static file from .zsh_plugins.txt (compinit runs inside it)
+[[ -d ~/.antidote ]] || git clone -q --depth=1 https://github.com/mattmc3/antidote.git ~/.antidote
+if [[ ! $ZDOTDIR/.zsh_plugins.zsh -nt $ZDOTDIR/.zsh_plugins.txt ]]; then
+  (source ~/.antidote/antidote.zsh && antidote bundle <$ZDOTDIR/.zsh_plugins.txt >|$ZDOTDIR/.zsh_plugins.zsh)
+fi
+source $ZDOTDIR/.zsh_plugins.zsh
 
 # Zsh Options
 setopt HIST_IGNORE_ALL_DUPS      # Delete an old recorded event if a new event is a duplicate.
