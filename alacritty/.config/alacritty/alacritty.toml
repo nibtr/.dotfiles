@@ -62,4 +62,6 @@ TERM = "xterm-256color"
 bindings = [
   { key = "PageUp", action = "ScrollLineUp" },
   { key = "PageDown", action = "ScrollLineDown" },
+  # Shift+Enter: newline in TUI apps inside tmux (needs extended-keys in tmux.conf)
+  { key = "Enter", mods = "Shift", chars = "\u001b[13;2u" },
 ]
