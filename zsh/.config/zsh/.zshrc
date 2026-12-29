@@ -42,9 +42,21 @@ source $XDG_CONFIG_HOME/zsh/aliases
 # Functions
 source $XDG_CONFIG_HOME/zsh/functions.zsh
 
+# Source the output of `<tool> <args>` from a cache instead of forking it every
+# startup. The cache name holds the resolved binary path, which includes the
+# version for Homebrew, so an upgrade builds a fresh file.
+_source_cached() {
+  (( $+commands[$1] )) || return
+  local file="$XDG_CACHE_HOME/zsh/init-${1}-${${commands[$1]:A}//\//_}.zsh"
+  if [[ ! -s $file ]]; then
+    mkdir -p "${file:h}" && "$@" >| "$file" || { rm -f "$file"; return 1 }
+  fi
+  source "$file"
+}
+
 # fzf: `fzf --zsh` needs fzf 0.48+, older installs fall back to ~/.fzf.zsh
-if (( $+commands[fzf] )) && fzf --zsh >/dev/null 2>&1; then
-  source <(fzf --zsh)
+if (( $+commands[fzf] )) && _source_cached fzf --zsh 2>/dev/null; then
+  :
 elif [[ -f ~/.fzf.zsh ]]; then
   source ~/.fzf.zsh
 fi
