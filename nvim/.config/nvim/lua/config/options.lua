@@ -7,7 +7,7 @@ vim.g.netrw_banner = 0
 vim.g.netrw_browse_split = 4 -- open in prior window
 vim.g.netrw_liststyle = 3 -- tree view
 
-vim.opt.wrap = false -- disable text wrapping
+vim.o.wrap = false -- disable text wrapping
 
 -- Nerdfont
 vim.g.have_nerd_font = true
@@ -15,30 +15,30 @@ vim.g.have_nerd_font = true
 -- Set tabs to 2 spaces
 vim.opt.tabstop = 2
 vim.opt.softtabstop = 2
-vim.opt.expandtab = true
+vim.o.expandtab = true
 
 -- Indentation
 vim.opt.shiftwidth = 2
-vim.opt.smartindent = true
-vim.opt.breakindent = true
+vim.o.smartindent = true
+vim.o.breakindent = true
 
 -- Relative line numbers
-vim.opt.number = true
-vim.opt.relativenumber = true
+vim.o.number = true
+vim.o.relativenumber = true
 
 -- Column line
 vim.opt.colorcolumn = "120"
 
 -- Better split
-vim.opt.splitbelow = true
-vim.opt.splitright = true
+vim.o.splitbelow = true
+vim.o.splitright = true
 
 -- Enable mouse mode
 vim.opt.mouse = "a"
 
 -- Case insensitive search
-vim.opt.ignorecase = true
-vim.opt.smartcase = true
+vim.o.ignorecase = true
+vim.o.smartcase = true
 
 -- Decrease update time
 vim.opt.updatetime = 250
@@ -54,31 +54,31 @@ vim.opt.updatetime = 250
 vim.opt.inccommand = "split"
 
 -- Enalbe cursorline
-vim.opt.cursorline = true
+vim.o.cursorline = true
 
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.opt.scrolloff = 5
 vim.opt.sidescrolloff = 5
 
 -- Enable 24-bit color
-vim.opt.termguicolors = true
+vim.o.termguicolors = true
 
 -- Enable the sign column to prevent the screen from jumping
 vim.opt.signcolumn = "yes"
 
-vim.opt.showmode = false
+vim.o.showmode = false
 
 -- Sync system clipboard
 -- vim.opt.clipboard = 'unnamedplus'
 
 -- Save undo history
-vim.opt.undofile = true
+vim.o.undofile = true
 
 -- hightlight search
-vim.opt.hlsearch = true
+vim.o.hlsearch = true
 
 -- Never ever make my terminal beep
-vim.opt.vb = true
+vim.o.vb = true
 
 -- When opening a file with a command (like :e),
 -- don't suggest files like there:
