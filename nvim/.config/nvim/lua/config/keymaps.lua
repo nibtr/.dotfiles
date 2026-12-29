@@ -30,9 +30,6 @@ vim.keymap.set("x", "<C-c>", "<Esc>")
 vim.keymap.set("o", "<C-c>", "<Esc>")
 vim.keymap.set("l", "<C-c>", "<Esc>")
 
--- neotree
-vim.keymap.set("n", "<C-n>", "<cmd>Neotree toggle<CR>")
-
 -- make missing : less annoying
 vim.keymap.set("n", ";", ":")
 
