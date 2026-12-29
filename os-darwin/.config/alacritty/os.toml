@@ -20,4 +20,6 @@ bindings = [
   { key = "Right", mods = "Alt", chars = "\u001bf" },
   # Option+Backspace: delete previous word
   { key = "Back", mods = "Alt", chars = "\u001b\u007f" },
+  # Shift+Enter: newline in TUI apps inside tmux (needs extended-keys in tmux.conf)
+  { key = "Enter", mods = "Shift", chars = "\u001b[13;2u" },
 ]
