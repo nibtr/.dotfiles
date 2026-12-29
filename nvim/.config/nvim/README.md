@@ -18,4 +18,4 @@ More details [here](https://github.com/tree-sitter/tree-sitter/blob/master/crate
 - neotree
 - gitsigns
 - conform (formatting)
-- nvim-cmp (completion)
+- blink.cmp (completion)

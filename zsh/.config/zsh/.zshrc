@@ -22,10 +22,6 @@ zinit ice depth=1; zinit light romkatv/powerlevel10k
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 
-# Snippets
-zinit snippet OMZL::git.zsh  # git_current_branch, used by the git plugin's aliases
-zinit snippet OMZP::git
-
 # History (set here, not in .zshenv)
 HISTFILE="$ZDOTDIR/.zsh_history"  # History filepath
 HISTSIZE=10000                    # Maximum events for internal history
@@ -41,7 +37,6 @@ setopt HIST_VERIFY               # Do not execute immediately upon history expan
 setopt AUTO_PUSHD
 setopt PUSHD_IGNORE_DUPS
 setopt PUSHD_SILENT
-setopt MENU_COMPLETE        # Automatically highlight first element of completion menu
 setopt AUTO_LIST            # Automatically list choices on ambiguous completion.
 setopt COMPLETE_IN_WORD     # Complete from both ends of a word.
 
@@ -66,6 +61,9 @@ _fzf_compgen_dir() {
     fd --type=d --hidden --exclude .git . "$1"
 }
 
+# direnv: per-project env from .envrc (e.g. the vips build flags in ~/work/dam)
+(( $+commands[direnv] )) && eval "$(direnv hook zsh)"
+
 # nvm: loading it is slow, so put the newest installed node on PATH
 # and only load nvm itself the first time it is used
 path=($NVM_DIR/versions/node/*/bin(N/nOn[1]) $path)
@@ -88,7 +86,8 @@ fi
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
-# PATH (set again here: macOS /etc/zprofile reorders what .zshenv sets)
+# PATH: .zshenv builds it, but macOS /etc/zprofile (path_helper) reorders it
+# for login shells, so the entries that must come first are put back here
 typeset -U path PATH  # no duplicates
 path=($HOME/.opencode/bin /opt/homebrew/bin /opt/homebrew/sbin $HOME/.orbstack/bin $path)
 export PATH

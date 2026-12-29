@@ -15,7 +15,7 @@ My macOS dotfiles, for backup and a consistent setup across machines. They are m
 | `alacritty`  | Terminal config                                              |
 | `git`        | Global git config                                            |
 | `nvim`       | [Neovim config](nvim/.config/nvim)                           |
-| `scripts`    | Custom tmux and cheat sheet scripts, linked to `~/.local/bin` |
+| `scripts`    | Custom tmux scripts, linked to `~/.local/bin`                 |
 | `tmux`       | tmux config                                                  |
 | `wallpapers` | Wallpapers, linked to `~/.config/wallpapers`                 |
 | `zsh`        | zsh config, aliases, functions and completion                |
@@ -25,10 +25,12 @@ My macOS dotfiles, for backup and a consistent setup across machines. They are m
 Install the tools with [Homebrew](https://brew.sh):
 
 ```bash
-brew install stow neovim tmux bash fzf fd ripgrep tree lazygit
+brew install stow neovim tmux bash fzf fd ripgrep tree lazygit git-delta direnv
 brew install --cask font-jetbrains-mono-nerd-font
 ```
 
+- `direnv` is optional: `.zshrc` hooks it in when installed, for per-project env files (`.envrc`).
+- `git-delta` is optional: the git config uses it for diffs when installed and falls back to plain `less` otherwise.
 - `bash` is needed because the `tmn` script does not run on the older version that ships with macOS.
 - Alacritty is not installable from Homebrew anymore. Get it from the [releases page](https://github.com/alacritty/alacritty/releases).
 

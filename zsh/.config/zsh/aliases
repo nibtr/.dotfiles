@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+# Sourced by .zshrc
 
 # system
 alias shutdown='sudo shutdown -h now'
@@ -73,12 +73,21 @@ alias gPuo='git push -u origin'
 alias gb='git branch'
 alias gl='git log --oneline'
 alias glol='git log --graph --abbrev-commit --oneline --decorate'
+alias glo='git log --oneline --decorate'
+alias glog='git log --oneline --decorate --graph'
+alias gloga='git log --oneline --decorate --graph --all'
+_glo_fmt='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ad) %C(bold blue)<%an>%Creset'
+alias glod="git log --graph --pretty='$_glo_fmt'"                  # with date
+alias glods="git log --graph --pretty='$_glo_fmt' --date=short"
+alias glola="git log --graph --pretty='$_glo_fmt' --all"
+alias glols="git log --graph --pretty='$_glo_fmt' --stat"
 alias gr='git remote'
 alias grs='git remote show'
 alias gd='git diff'
 alias gm='git merge'
 alias gst='git stash'
 alias gc='git commit'
+alias gf='git fetch'
 
 #vim
 alias vim='nvim'

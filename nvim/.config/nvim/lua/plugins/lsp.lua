@@ -16,8 +16,8 @@ return {
 			"WhoIsSethDaniel/mason-tool-installer.nvim",
 			-- Useful status updates for LSP.
 			{ "j-hui/fidget.nvim", opts = {} },
-			-- Allows extra capabilities provided by nvim-cmp
-			"hrsh7th/cmp-nvim-lsp",
+			-- Allows extra capabilities provided by blink.cmp
+			"saghen/blink.cmp",
 		},
 		config = function()
 			local highlight_group = vim.api.nvim_create_augroup("lsp-highlight", { clear = true })
@@ -101,7 +101,7 @@ return {
 
 			-- Applies to every server
 			vim.lsp.config("*", {
-				capabilities = require("cmp_nvim_lsp").default_capabilities(),
+				capabilities = require("blink.cmp").get_lsp_capabilities(),
 			})
 
 			---@type table<string, vim.lsp.Config>
