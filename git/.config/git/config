@@ -11,6 +11,7 @@
 
 [push]
 	autoSetupRemote = true   # plain `git push` works on a new branch
+	followTags = true        # push annotated tags that point at pushed commits
 [fetch]
 	prune = true             # drop remote branches that were deleted
 [branch]
@@ -19,3 +20,28 @@
 	conflictStyle = zdiff3   # show the common ancestor in conflicts
 [rerere]
 	enabled = true           # remember and reuse conflict resolutions
+
+[init]
+	defaultBranch = main
+[pull]
+	ff = only                # refuse to merge on a diverged pull; rebase or merge by hand
+[rebase]
+	autoSquash = true        # place `commit --fixup` commits under their target
+	autoStash = true         # stash a dirty tree for the rebase, pop it after
+[commit]
+	verbose = true           # show the diff in the commit message editor
+[diff]
+	algorithm = histogram    # fewer confusing hunks than myers
+	colorMoved = default     # moved lines get their own color
+	colorMovedWS = allow-indentation-change
+	mnemonicPrefix = true    # i/ w/ c/ o/ instead of a/ b/ in diff headers
+
+# delta: syntax highlighted diffs. Falls back to plain less / no filter
+# where delta is not installed (see README)
+[core]
+	pager = "if command -v delta >/dev/null 2>&1; then delta; else less; fi"
+[interactive]
+	diffFilter = "if command -v delta >/dev/null 2>&1; then delta --color-only; else cat; fi"
+[delta]
+	navigate = true          # n / N jump between files and hunks
+	line-numbers = true

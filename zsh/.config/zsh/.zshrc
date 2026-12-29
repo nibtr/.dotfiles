@@ -22,10 +22,6 @@ zinit ice depth=1; zinit light romkatv/powerlevel10k
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 
-# Snippets
-zinit snippet OMZL::git.zsh  # git_current_branch, used by the git plugin's aliases
-zinit snippet OMZP::git
-
 # History (set here, not in .zshenv)
 HISTFILE="$ZDOTDIR/.zsh_history"  # History filepath
 HISTSIZE=10000                    # Maximum events for internal history
@@ -41,7 +37,6 @@ setopt HIST_VERIFY               # Do not execute immediately upon history expan
 setopt AUTO_PUSHD
 setopt PUSHD_IGNORE_DUPS
 setopt PUSHD_SILENT
-setopt MENU_COMPLETE        # Automatically highlight first element of completion menu
 setopt AUTO_LIST            # Automatically list choices on ambiguous completion.
 setopt COMPLETE_IN_WORD     # Complete from both ends of a word.
 

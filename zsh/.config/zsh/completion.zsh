@@ -14,6 +14,9 @@ zstyle ':completion:*' completer _extensions _complete _approximate
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/.zcompcache"
 
+# fzf-tab replaces the completion menu
+zstyle ':completion:*' menu no
+
 # Complete the alias when _expand_alias is used as a function
 zstyle ':completion:*' complete true
 

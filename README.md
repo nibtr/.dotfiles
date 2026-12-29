@@ -14,7 +14,7 @@ Every top-level folder is a stow package that mirrors `$HOME`.
 | `alacritty`  | Terminal config                                               |
 | `git`        | Global git config                                             |
 | `nvim`       | [Neovim config](nvim/.config/nvim)                            |
-| `scripts`    | Custom tmux and cheat sheet scripts, linked to `~/.local/bin` |
+| `scripts`    | Custom tmux scripts, linked to `~/.local/bin`                 |
 | `tmux`       | tmux config                                                   |
 | `wallpapers` | Wallpapers, linked to `~/.config/wallpapers`                  |
 | `zsh`        | zsh config, aliases, functions and completion                 |
@@ -44,12 +44,13 @@ To add OS-specific config:
 ## Prerequisites
 
 - `git`, `stow`, `zsh`, `neovim`, `tmux`, `fzf`, `fd`, `ripgrep`, `tree`, `lazygit`
+- `git-delta` (optional): the git config uses it for diffs when installed, plain `less` otherwise
 - bash 4 or newer, for the `tmn` script
 - **Linux:** `xclip` for the tmux clipboard
 - **macOS:** install with [Homebrew](https://brew.sh):
 
   ```bash
-  brew install stow neovim tmux bash fzf fd ripgrep tree lazygit
+  brew install stow neovim tmux bash fzf fd ripgrep tree lazygit git-delta
   brew install --cask font-jetbrains-mono-nerd-font
   ```
 

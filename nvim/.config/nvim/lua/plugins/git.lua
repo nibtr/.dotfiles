@@ -90,13 +90,14 @@ return {
 	{
 		"sindrets/diffview.nvim",
 		dependencies = { "nvim-telescope/telescope.nvim" },
-		cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewFileHistory" },
+		cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewFileHistory", "DiffviewRefresh" },
 		keys = {
 			{ "<leader>gd", "<cmd>DiffviewOpen<cr>", desc = "[G]it [d]iffview open" },
 			{ "<leader>gD", "<cmd>DiffviewOpen HEAD~1<cr>", desc = "[G]it [D]iff since previous commit" },
 			{ "<leader>gr", diff_branch(""), desc = "[G]it diff against branch [r]ef" },
 			{ "<leader>gR", diff_branch("...HEAD"), desc = "[G]it changes since branching from [R]ef" },
 			{ "<leader>gq", "<cmd>DiffviewClose<cr>", desc = "[G]it diffview [q]uit" },
+			{ "<leader>gu", "<cmd>DiffviewRefresh<cr>", desc = "[G]it diffview [u]pdate (refresh)" },
 			{ "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", desc = "[G]it file [h]istory" },
 			{ "<leader>gH", "<cmd>DiffviewFileHistory<cr>", desc = "[G]it repo [H]istory" },
 			{ "<leader>gh", ":DiffviewFileHistory<cr>", mode = "v", desc = "[G]it [h]istory of selection" },
