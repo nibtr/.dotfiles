@@ -1,6 +1,8 @@
 return {
 	{
 		"neovim/nvim-lspconfig",
+		event = { "BufReadPre", "BufNewFile" },
+		cmd = { "Mason", "MasonInstall", "MasonUpdate", "LspInfo" },
 		dependencies = {
 			-- Mason must be set up before its dependents
 			{
