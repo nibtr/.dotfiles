@@ -1,3 +1,8 @@
+# direnv: load .envrc of the starting directory here, before the instant prompt.
+# Its messages would otherwise print after the preamble and trigger p10k's
+# "console output during initialization" warning. The hook is set up at the end.
+(( $+commands[direnv] )) && emulate zsh -c "$(direnv export zsh)"
+
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.config/zsh/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
@@ -61,9 +66,6 @@ _fzf_compgen_dir() {
     fd --type=d --hidden --exclude .git . "$1"
 }
 
-# direnv: per-project env from .envrc (e.g. the vips build flags in ~/work/dam)
-(( $+commands[direnv] )) && eval "$(direnv hook zsh)"
-
 # nvm: loading it is slow, so put the newest installed node on PATH
 # and only load nvm itself the first time it is used
 path=($NVM_DIR/versions/node/*/bin(N/nOn[1]) $path)
@@ -91,3 +93,6 @@ fi
 typeset -U path PATH  # no duplicates
 path=($HOME/.opencode/bin /opt/homebrew/bin /opt/homebrew/sbin $HOME/.orbstack/bin $path)
 export PATH
+
+# direnv: reload .envrc when changing directory (see the top of this file)
+(( $+commands[direnv] )) && emulate zsh -c "$(direnv hook zsh)"
