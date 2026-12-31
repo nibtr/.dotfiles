@@ -13,14 +13,17 @@ return {
         ['<CR>'] = { 'accept', 'fallback' },
         ['<C-y>'] = { 'show', 'fallback' },
         ['<C-e>'] = { 'cancel', 'fallback' },
+        ['<C-k>'] = { 'show_documentation', 'hide_documentation', 'fallback' },
         ['<C-l>'] = { 'snippet_forward', 'fallback' },
         ['<C-h>'] = { 'snippet_backward', 'fallback' },
       },
       completion = {
         -- preselect the first item without inserting it (like completeopt noinsert)
         list = { selection = { preselect = true, auto_insert = false } },
-        menu = { border = 'rounded' },
-        documentation = { auto_show = true, window = { border = 'rounded' } },
+        -- kind icon + label only: no source or description columns
+        menu = { border = 'rounded', draw = { columns = { { 'kind_icon' }, { 'label' } } } },
+        -- docs on demand (<C-k>) instead of a popup beside every item
+        documentation = { auto_show = false, window = { border = 'rounded' } },
       },
       sources = {
         default = { 'lsp', 'path', 'snippets' },
